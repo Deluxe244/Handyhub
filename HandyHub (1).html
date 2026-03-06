@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HandyHub — Nigeria's #1 Artisan Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── ROOT ── */
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0C0F0A;--bg2:#141810;--bg3:#1C2118;
+  --card:#1E2519;--card2:#242C1E;--border:#2E3828;
+  --green:#4ADE80;--greend:#22c55e;--greenl:#86efac;
+  --orange:#FB923C;--oranged:#ea580c;
+  --gold:#FBBF24;--goldd:#d97706;
+  --red:#F87171;--blue:#60A5FA;
+  --t1:#F0F4EC;--t2:#A8B89E;--t3:#6B7C62;
+  --font:'Syne',sans-serif;--body:'DM Sans',sans-serif;
+  --r:14px;--r2:10px;--shadow:0 8px 32px #00000060;
+}
+body{font-family:var(--body);background:var(--bg);color:var(--t1);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--green);border-radius:2px;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes ping{0%{transform:scale(1);opacity:1}100%{transform:scale(2.2);opacity:0}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px #4ADE8040}50%{box-shadow:0 0 24px #4ADE8090}}
+.fade-up{animation:fadeUp .45s ease both;}
+.fade-in{animation:fadeIn .3s ease both;}
+
+/* ── LANDING PAGE ── */
+#landing{min-height:100vh;background:var(--bg);position:relative;overflow:hidden;}
+.land-noise{position:fixed;inset:0;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+.land-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,#4ADE8015 0%,transparent 70%);top:-200px;right:-200px;pointer-events:none;}
+.land-glow2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#FB923C10 0%,transparent 70%);bottom:-100px;left:-100px;pointer-events:none;}
+
+/* NAVBAR */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:#0C0F0A88;border-bottom:1px solid #2E382820;}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--green),var(--greend));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.logo-text{font-family:var(--font);font-size:20px;font-weight:800;color:var(--t1);}
+.logo-text span{color:var(--green);}
+.nav-links{display:flex;align-items:center;gap:8px;}
+.nav-btn{background:none;border:none;color:var(--t2);font-family:var(--body);font-size:13px;padding:8px 16px;border-radius:8px;cursor:pointer;transition:.2s;}
+.nav-btn:hover{color:var(--t1);background:var(--card);}
+.nav-cta{background:var(--green);color:#0C0F0A;font-weight:700;border-radius:8px;padding:9px 20px;font-size:13px;border:none;cursor:pointer;font-family:var(--body);transition:.2s;}
+.nav-cta:hover{background:var(--greenl);}
+
+/* HERO */
+.hero{padding:160px 40px 100px;text-align:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border);border-radius:100px;padding:6px 14px 6px 8px;font-size:12px;color:var(--t2);margin-bottom:28px;}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+.hero h1{font-family:var(--font);font-size:clamp(42px,7vw,88px);font-weight:800;line-height:1.0;letter-spacing:-2px;margin-bottom:20px;}
+.hero h1 .hl{color:var(--green);}
+.hero h1 .hl2{color:var(--orange);}
+.hero-sub{font-size:17px;color:var(--t2);max-width:540px;margin:0 auto 40px;line-height:1.7;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-hero{padding:14px 32px;border-radius:12px;font-family:var(--font);font-weight:700;font-size:15px;cursor:pointer;border:none;transition:.2s;}
+.btn-hero-1{background:linear-gradient(135deg,var(--green),var(--greend));color:#0C0F0A;}
+.btn-hero-1:hover{transform:translateY(-2px);box-shadow:0 12px 40px #4ADE8040;}
+.btn-hero-2{background:var(--card);color:var(--t1);border:1px solid var(--border);}
+.btn-hero-2:hover{border-color:var(--green);color:var(--green);}
+
+/* STATS BAR */
+.stats-bar{display:flex;justify-content:center;gap:60px;padding:50px 40px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);flex-wrap:wrap;}
+.stat-item{text-align:center;}
+.stat-n{font-family:var(--font);font-size:36px;font-weight:800;color:var(--green);}
+.stat-l{font-size:12px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+
+/* CATEGORIES */
+.section{padding:80px 40px;max-width:1200px;margin:0 auto;}
+.sec-label{font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:10px;}
+.sec-title{font-family:var(--font);font-size:36px;font-weight:800;margin-bottom:40px;line-height:1.2;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px 14px;text-align:center;cursor:pointer;transition:.25s;}
+.cat-card:hover{border-color:var(--green);transform:translateY(-4px);background:var(--card2);}
+.cat-card .ci{font-size:32px;display:block;margin-bottom:10px;}
+.cat-card .cl{font-size:12px;font-weight:600;color:var(--t2);}
+.cat-card .cn{font-size:10px;color:var(--t3);margin-top:3px;}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.step-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:28px;position:relative;overflow:hidden;}
+.step-card::before{content:attr(data-n);position:absolute;top:-10px;right:10px;font-family:var(--font);font-size:80px;font-weight:800;color:var(--green);opacity:.07;}
+.step-n{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--greend));display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:800;font-size:15px;color:#0C0F0A;margin-bottom:16px;}
+.step-t{font-family:var(--font);font-size:16px;font-weight:700;margin-bottom:8px;}
+.step-d{font-size:13px;color:var(--t3);line-height:1.7;}
+
+/* TRUST */
+.trust-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+.trust-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;display:flex;align-items:flex-start;gap:14px;}
+.trust-icon{font-size:28px;flex-shrink:0;}
+.trust-t{font-size:14px;font-weight:600;margin-bottom:4px;}
+.trust-d{font-size:12px;color:var(--t3);line-height:1.6;}
+
+/* FOOTER */
+.landing-footer{background:var(--bg2);border-top:1px solid var(--border);padding:40px;text-align:center;}
+.landing-footer p{font-size:12px;color:var(--t3);}
+
+/* ── APP WRAPPER ── */
+#app{display:none;min-height:100vh;background:var(--bg);}
+#app.show{display:flex;}
+
+/* SIDEBAR */
+#sidebar{width:230px;background:var(--bg2);border-right:1px solid var(--border);min-height:100vh;display:flex;flex-direction:column;flex-shrink:0;}
+.sb-head{padding:22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sb-head .logo-text{font-size:17px;}
+#sb-nav{flex:1;padding:12px 10px;overflow-y:auto;}
+.nav-group-lbl{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;padding:10px 10px 4px;font-weight:700;}
+.sb-item{width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;background:transparent;color:var(--t3);font-family:var(--body);font-size:13px;font-weight:500;transition:.15s;text-align:left;margin-bottom:2px;}
+.sb-item .si{font-size:17px;flex-shrink:0;}
+.sb-item:hover{background:var(--card);color:var(--t1);}
+.sb-item.active{background:linear-gradient(135deg,#4ADE8025,#4ADE8010);color:var(--green);font-weight:700;border:1px solid #4ADE8030;}
+.sb-badge{background:var(--orange);color:#fff;border-radius:100px;font-size:9px;font-weight:700;padding:1px 6px;margin-left:auto;}
+.sb-foot{padding:12px 10px;border-top:1px solid var(--border);}
+.sb-user{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--card);}
+.sb-av{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--greend));display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:800;font-size:14px;color:#0C0F0A;flex-shrink:0;text-transform:uppercase;}
+.sb-name{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sb-role{font-size:10px;color:var(--t3);text-transform:capitalize;}
+.logout-btn{margin-top:8px;width:100%;background:var(--card);border:1px solid var(--border);color:var(--red);border-radius:10px;padding:9px;font-family:var(--body);font-size:12px;font-weight:600;cursor:pointer;transition:.2s;}
+.logout-btn:hover{background:#F8717115;border-color:var(--red);}
+
+/* MAIN CONTENT */
+#main-area{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+#topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;}
+.tb-page{font-family:var(--font);font-size:18px;font-weight:700;}
+.tb-sub{font-size:11px;color:var(--t3);margin-top:2px;}
+.tb-right{display:flex;align-items:center;gap:12px;}
+.notif-btn{position:relative;background:var(--card);border:1px solid var(--border);width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--orange);border:2px solid var(--bg2);}
+#content{flex:1;padding:28px;overflow-y:auto;}
+
+/* ── COMPONENTS ── */
+.page-title{font-family:var(--font);font-size:22px;font-weight:800;margin-bottom:20px;}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-bottom:24px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;position:relative;overflow:hidden;}
+.kpi::after{content:attr(data-icon);position:absolute;right:-4px;bottom:-8px;font-size:52px;opacity:.08;}
+.kpi-label{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;}
+.kpi-value{font-family:var(--font);font-size:28px;font-weight:800;line-height:1;}
+.kpi-sub{font-size:11px;color:var(--t3);margin-top:5px;}
+.kpi-up{color:var(--green);}
+.kpi-down{color:var(--red);}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+.card-t{font-family:var(--font);font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+/* FORMS */
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:12px;color:var(--t2);margin-bottom:5px;font-weight:500;}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  padding:11px 14px;color:var(--t1);font-family:var(--body);font-size:13px;outline:none;transition:.2s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);}
+.field select option{background:var(--bg2);}
+.field textarea{resize:vertical;min-height:80px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:10px;font-family:var(--body);font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--greend));color:#0C0F0A;}
+.btn-green:hover{transform:translateY(-1px);box-shadow:0 8px 24px #4ADE8035;}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--oranged));color:#fff;}
+.btn-red{background:#F8717120;color:var(--red);border:1px solid #F8717140;}
+.btn-ghost{background:var(--card2);color:var(--t2);border:1px solid var(--border);}
+.btn-ghost:hover{border-color:var(--green);color:var(--green);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--goldd));color:#0C0F0A;}
+.btn-sm{padding:7px 15px;font-size:12px;}
+.btn-md{padding:10px 22px;font-size:13px;}
+.btn-lg{padding:13px 0;width:100%;justify-content:center;font-size:14px;}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;}
+
+/* BADGES */
+.badge{display:inline-block;border-radius:100px;padding:3px 10px;font-size:10px;font-weight:700;}
+.b-green{background:#4ADE8020;color:var(--green);border:1px solid #4ADE8040;}
+.b-orange{background:#FB923C20;color:var(--orange);border:1px solid #FB923C40;}
+.b-gold{background:#FBBF2420;color:var(--gold);border:1px solid #FBBF2440;}
+.b-red{background:#F8717120;color:var(--red);border:1px solid #F8717140;}
+.b-blue{background:#60A5FA20;color:var(--blue);border:1px solid #60A5FA40;}
+.b-gray{background:#6B7C6220;color:var(--t3);border:1px solid #6B7C6240;}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+thead tr{border-bottom:2px solid var(--border);}
+th{padding:9px 12px;text-align:left;color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:.8px;font-weight:700;font-family:var(--font);}
+tbody tr{border-bottom:1px solid #2E382818;transition:.15s;}
+tbody tr:hover{background:#2E382812;}
+td{padding:10px 12px;color:var(--t2);vertical-align:middle;}
+.empty-td{text-align:center;padding:40px;color:var(--t3);}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:#00000088;backdrop-filter:blur(6px);z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;}
+.modal{background:var(--bg2);border-radius:18px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;border:1px solid var(--border);animation:fadeUp .25s ease;}
+.modal.wide{max-width:720px;}
+.modal-hd{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg2);z-index:1;}
+.modal-hd h3{font-family:var(--font);font-size:16px;font-weight:800;color:var(--green);}
+.modal-close{background:var(--card);border:none;color:var(--t2);width:30px;height:30px;border-radius:8px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.modal-bd{padding:24px;}
+.modal-ft{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;}
+
+/* TOAST */
+#toasts{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.toast{padding:12px 18px;border-radius:12px;font-weight:700;font-size:13px;box-shadow:0 8px 32px #00000060;animation:slideIn .3s ease;display:flex;align-items:center;gap:8px;pointer-events:all;}
+.t-ok{background:var(--greend);color:#fff;}
+.t-err{background:#dc2626;color:#fff;}
+.t-info{background:#2563eb;color:#fff;}
+.t-warn{background:var(--goldd);color:#0C0F0A;}
+
+/* MAP CARD */
+.map-area{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);height:240px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:36px 36px;opacity:.4;}
+.map-dot{position:absolute;width:12px;height:12px;border-radius:50%;}
+.map-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid currentColor;animation:ping 1.5s infinite;opacity:.4;}
+.map-you{background:var(--blue);color:var(--blue);top:50%;left:50%;transform:translate(-50%,-50%);}
+.map-artisan{background:var(--green);color:var(--green);}
+.map-label{position:absolute;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;}
+
+/* ARTISAN CARD */
+.artisan-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:.25s;cursor:pointer;}
+.artisan-card:hover{border-color:var(--green);transform:translateY(-3px);}
+.ac-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.ac-av{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:800;font-size:17px;flex-shrink:0;text-transform:uppercase;}
+.ac-name{font-size:14px;font-weight:700;}
+.ac-trade{font-size:12px;color:var(--t3);}
+.ac-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--t3);}
+.ac-meta span{display:flex;align-items:center;gap:4px;}
+.stars{color:var(--gold);}
+.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite;}
+.verified-icon{color:var(--blue);font-size:13px;}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:24px;}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:18px;}
+.tl-dot{position:absolute;left:-24px;width:14px;height:14px;border-radius:50%;border:2px solid var(--border);background:var(--bg2);top:2px;}
+.tl-dot.done{background:var(--green);border-color:var(--green);}
+.tl-dot.active{background:var(--orange);border-color:var(--orange);animation:glow 2s infinite;}
+.tl-title{font-size:13px;font-weight:700;}
+.tl-sub{font-size:11px;color:var(--t3);margin-top:2px;}
+
+/* PAYMENT */
+.pay-method{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:8px;transition:.2s;}
+.pay-method.sel,.pay-method:hover{border-color:var(--green);background:#4ADE8008;}
+.pay-method input{accent-color:var(--green);}
+.pay-method .pm-icon{font-size:22px;}
+.pay-method .pm-title{font-size:13px;font-weight:700;}
+.pay-method .pm-sub{font-size:11px;color:var(--t3);}
+
+/* STAR RATING */
+.star-pick{display:flex;gap:6px;margin:8px 0;}
+.star-pick .star{font-size:28px;cursor:pointer;transition:.2s;filter:grayscale(1);opacity:.4;}
+.star-pick .star.on{filter:none;opacity:1;}
+
+/* NOTIFICATION ITEM */
+.notif-item{padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--border);margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;}
+.notif-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+.notif-title{font-size:13px;font-weight:700;}
+.notif-body{font-size:12px;color:var(--t3);line-height:1.6;margin-top:2px;}
+.notif-time{font-size:10px;color:var(--t3);margin-top:4px;}
+.notif-dot-badge{width:8px;height:8px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:6px;}
+
+/* PROGRESS BAR */
+.prog{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin-top:8px;}
+.prog-fill{height:100%;border-radius:3px;transition:width .5s;}
+
+/* KV LINE */
+.kv{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2E382820;font-size:12px;}
+.kv .k{color:var(--t3);}
+.kv .v{font-weight:600;color:var(--t1);}
+
+/* CHAT */
+.chat-wrap{display:flex;flex-direction:column;height:360px;}
+.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;}
+.msg{max-width:72%;padding:10px 13px;border-radius:12px;font-size:13px;line-height:1.6;}
+.msg-in{background:var(--card);border-radius:4px 12px 12px 12px;align-self:flex-start;}
+.msg-out{background:linear-gradient(135deg,var(--green),var(--greend));color:#0C0F0A;border-radius:12px 4px 12px 12px;align-self:flex-end;font-weight:600;}
+.chat-inp{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);}
+.chat-inp input{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 13px;color:var(--t1);font-family:var(--body);font-size:13px;outline:none;}
+.chat-inp input:focus{border-color:var(--green);}
+
+/* WALLET */
+.wallet-card{background:linear-gradient(135deg,#1C2118,#1E2519);border:1px solid #4ADE8030;border-radius:18px;padding:28px;position:relative;overflow:hidden;}
+.wallet-card::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#4ADE8015,transparent);}
+.wallet-bal{font-family:var(--font);font-size:38px;font-weight:800;color:var(--green);line-height:1;}
+.wallet-lbl{font-size:11px;color:var(--t3);margin-bottom:8px;}
+.wallet-acct{font-size:12px;color:var(--t2);margin-top:10px;}
+
+/* VERIFICATION */
+.verif-step{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:10px;}
+.vs-icon{font-size:28px;flex-shrink:0;}
+.vs-status{margin-left:auto;flex-shrink:0;}
+.vs-t{font-size:13px;font-weight:700;}
+.vs-d{font-size:11px;color:var(--t3);margin-top:2px;}
+
+/* SEARCH INPUT */
+.search-bar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 16px;display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.search-bar input{flex:1;background:none;border:none;color:var(--t1);font-family:var(--body);font-size:13px;outline:none;}
+.search-bar .si{font-size:18px;color:var(--t3);}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  nav{padding:14px 20px;}
+  .hero{padding:110px 20px 60px;}
+  .hero h1{font-size:40px;}
+  .section{padding:50px 20px;}
+  .stats-bar{gap:30px;}
+  #sidebar{position:fixed;z-index:500;height:100vh;transform:translateX(-100%);transition:.3s;}
+  #sidebar.open{transform:translateX(0);}
+  .g2,.g3{grid-template-columns:1fr;}
+  #content{padding:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div id="toasts"></div>
+<!-- MODAL CONTAINER -->
+<div id="modal-con" style="display:none"></div>
+
+<!-- ═══════════════════════ LANDING PAGE ═══════════════════════ -->
+<div id="landing">
+  <div class="land-noise"></div>
+  <div class="land-glow"></div>
+  <div class="land-glow2"></div>
+
+  <nav>
+    <div class="nav-logo">
+      <div class="logo-icon">🔧</div>
+      <span class="logo-text">Handy<span>Hub</span></span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="scrollTo(0,500)">How it Works</button>
+      <button class="nav-btn" onclick="scrollTo(0,900)">Trades</button>
+      <button class="nav-btn" onclick="showSignup('artisan')">Join as Artisan</button>
+      <button class="nav-cta" onclick="showSignup('client')">Find an Artisan</button>
+    </div>
+  </nav>
+
+  <div class="hero fade-up">
+    <div class="hero-badge"><span class="dot"></span>Nigeria's #1 Trusted Platform</div>
+    <h1>Skilled Artisans,<br>at Your <span class="hl">Doorstep</span>.</h1>
+    <p class="hero-sub">Connect with verified plumbers, electricians, carpenters & more — near you, fast, safe & affordable. Serving Lagos, Abuja, Port Harcourt and beyond.</p>
+    <div class="hero-btns">
+      <button class="btn-hero btn-hero-1" onclick="showSignup('client')">🔍 Find Artisans Near Me</button>
+      <button class="btn-hero btn-hero-2" onclick="showSignup('artisan')">💼 Join as an Artisan →</button>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-n">12,400+</div><div class="stat-l">Verified Artisans</div></div>
+    <div class="stat-item"><div class="stat-n">89,000+</div><div class="stat-l">Jobs Completed</div></div>
+    <div class="stat-item"><div class="stat-n">4.8★</div><div class="stat-l">Average Rating</div></div>
+    <div class="stat-item"><div class="stat-n">36 States</div><div class="stat-l">Coverage</div></div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="sec-label">Top Trades</div>
+    <div class="sec-title">Find Any Skilled Professional</div>
+    <div class="cat-grid">
+      ${[['🔌','Electrician','1,240 available'],['🚿','Plumber','980 available'],['🪚','Carpenter','760 available'],['🎨','Painter','620 available'],['❄️','AC Technician','540 available'],['🔧','Mechanic','890 available'],['🛠️','Welder','430 available'],['🏠','Mason','710 available'],['🚪','Tiler','380 available'],['📱','Phone Repair','1,100 available'],['🖥️','IT Support','290 available'],['💇','Barber/Stylist','1,500 available']].map(([icon,name,count])=>
+      `<div class="cat-card" onclick="showSignup('client')">
+        <span class="ci">${icon}</span>
+        <div class="cl">${name}</div>
+        <div class="cn">${count}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="section">
+      <div class="sec-label">How It Works</div>
+      <div class="sec-title">Book in 60 seconds</div>
+      <div class="steps">
+        <div class="step-card" data-n="1"><div class="step-n">1</div><div class="step-t">Post Your Job</div><div class="step-d">Describe what you need — plumbing, electrical, carpentry, and more. Add your location.</div></div>
+        <div class="step-card" data-n="2"><div class="step-n">2</div><div class="step-t">Match Instantly</div><div class="step-d">HandyHub finds verified artisans near you. Compare ratings, price and availability.</div></div>
+        <div class="step-card" data-n="3"><div class="step-n">3</div><div class="step-t">Confirm & Track</div><div class="step-d">Accept a quote, track the artisan in real time to your door — just like Uber.</div></div>
+        <div class="step-card" data-n="4"><div class="step-n">4</div><div class="step-t">Pay Safely</div><div class="step-d">Payment is held in escrow — only released to the artisan after you confirm the work is done.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div class="section">
+    <div class="sec-label">Why HandyHub</div>
+    <div class="sec-title">Safe, Verified, Insured</div>
+    <div class="trust-row">
+      <div class="trust-card"><div class="trust-icon">🛡️</div><div><div class="trust-t">ID Verified Artisans</div><div class="trust-d">Every artisan completes identity and trade verification before taking any job.</div></div></div>
+      <div class="trust-card"><div class="trust-icon">💰</div><div><div class="trust-t">Escrow Payment</div><div class="trust-d">Your money is safe. Funds are only released after you confirm job completion.</div></div></div>
+      <div class="trust-card"><div class="trust-icon">⭐</div><div><div class="trust-t">Rated Community</div><div class="trust-d">Real reviews from real customers keep quality high and protect your interests.</div></div></div>
+      <div class="trust-card"><div class="trust-icon">📍</div><div><div class="trust-t">Location Matching</div><div class="trust-d">Artisans near you only. Fast response times, lower travel costs.</div></div></div>
+    </div>
+  </div>
+
+  <div class="landing-footer">
+    <div class="nav-logo" style="justify-content:center;margin-bottom:12px;">
+      <div class="logo-icon">🔧</div>
+      <span class="logo-text">Handy<span>Hub</span></span>
+    </div>
+    <p>© 2025 HandyHub Technologies Ltd. RC: 1234567 — Lagos, Nigeria. All rights reserved.</p>
+    <p style="margin-top:6px">Made with ❤️ for Nigerian craftsmen and homeowners.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ APP ═══════════════════════ -->
+<div id="app">
+  <div id="sidebar">
+    <div class="sb-head">
+      <div class="logo-icon" style="width:30px;height:30px;font-size:14px;">🔧</div>
+      <span class="logo-text" style="font-size:16px">Handy<span>Hub</span></span>
+    </div>
+    <nav id="sb-nav"></nav>
+    <div class="sb-foot">
+      <div class="sb-user">
+        <div class="sb-av" id="sb-av">U</div>
+        <div>
+          <div class="sb-name" id="sb-name">User</div>
+          <div class="sb-role" id="sb-role">role</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">🚪 Log Out</button>
+    </div>
+  </div>
+
+  <div id="main-area">
+    <div id="topbar">
+      <div>
+        <div class="tb-page" id="pg-title">Dashboard</div>
+        <div class="tb-sub" id="pg-sub"></div>
+      </div>
+      <div class="tb-right">
+        <div class="notif-btn" onclick="goTo('notifications')">
+          🔔<div class="notif-dot" id="notif-dot"></div>
+        </div>
+        <div class="sb-av" id="tb-av" style="cursor:pointer" onclick="goTo('profile')">U</div>
+      </div>
+    </div>
+    <div id="content"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//   DATABASE
+// ═══════════════════════════════════════════════════════════════
+const DB = {
+  users: [
+    {id:1,role:'admin',name:'Chidinma Obi',email:'admin@handyhub.ng',password:'admin123',phone:'0800-001-0001',state:'Lagos',lga:'',avatar:'CO',joined:'2024-01-01'},
+    {id:2,role:'client',name:'Babajide Adeyemi',email:'client@demo.ng',password:'client123',phone:'0803-211-4455',state:'Lagos',lga:'Ikeja',address:'14 Adeniyi Jones Avenue, Ikeja',avatar:'BA',joined:'2024-03-10',wallet:25000,lat:6.610,lng:3.350},
+    {id:3,role:'artisan',name:'Emeka Okafor',email:'artisan@demo.ng',password:'artisan123',phone:'0805-333-6677',state:'Lagos',lga:'Ikeja',trade:'Electrician',experience:'8 years',rating:4.9,jobs_done:214,verified:true,available:true,lat:6.618,lng:3.360,wallet:85000,avatar:'EO',bio:'Expert electrician with 8 years experience. Specializes in residential wiring, panel upgrades and fault-finding.',badge:'Top Rated',hourly_rate:5000,joined:'2024-02-01',doc_nin:true,doc_trade:true,doc_photo:true},
+    {id:4,role:'artisan',name:'Fatima Garba',email:'fatima@demo.ng',password:'pass123',phone:'0706-444-5566',state:'Lagos',lga:'Surulere',trade:'Plumber',experience:'5 years',rating:4.7,jobs_done:132,verified:true,available:true,lat:6.600,lng:3.345,wallet:62000,avatar:'FG',bio:'Professional plumber for leaks, pipe installations and bathroom fittings.',badge:'Verified Pro',hourly_rate:4500,joined:'2024-02-15',doc_nin:true,doc_trade:true,doc_photo:false},
+    {id:5,role:'artisan',name:'Chukwuemeka Nwosu',email:'chukwu@demo.ng',password:'pass123',phone:'0901-555-7788',state:'Lagos',lga:'Lekki',trade:'Carpenter',experience:'12 years',rating:4.6,jobs_done:310,verified:true,available:false,lat:6.430,lng:3.470,wallet:115000,avatar:'CN',bio:'Master carpenter. Custom furniture, cabinets, doors and roofing works.',badge:'',hourly_rate:6000,joined:'2023-12-01',doc_nin:true,doc_trade:true,doc_photo:true},
+    {id:6,role:'artisan',name:'Seun Adeleke',email:'seun@demo.ng',password:'pass123',phone:'0812-666-8899',state:'Lagos',lga:'Yaba',trade:'Painter',experience:'6 years',rating:4.4,jobs_done:89,verified:false,available:true,lat:6.505,lng:3.375,wallet:31000,avatar:'SA',bio:'Interior and exterior painting. Wallpaper installation. Epoxy floors.',badge:'',hourly_rate:3500,joined:'2024-04-01',doc_nin:true,doc_trade:false,doc_photo:true},
+    {id:7,role:'client',name:'Ngozi Eze',email:'ngozi@demo.ng',password:'pass123',phone:'0701-777-9900',state:'Abuja',lga:'Maitama',address:'Plot 5, Aminu Kano Crescent, Wuse 2',avatar:'NE',joined:'2024-05-01',wallet:18000,lat:9.078,lng:7.491},
+  ],
+  jobs: [
+    {id:1,client_id:2,artisan_id:3,title:'Fix faulty wiring in kitchen',trade:'Electrician',description:'Kitchen lights keep tripping the breaker. Need urgent fix.',status:'completed',date:'2025-01-10',address:'14 Adeniyi Jones, Ikeja',amount:15000,escrow_released:true,rating:5,review:'Emeka was superb! Very professional.',created_at:'2025-01-09'},
+    {id:2,client_id:2,artisan_id:4,title:'Fix bathroom pipe leakage',trade:'Plumber',description:'Under-sink pipe leaking badly, water damage to cabinet.',status:'active',date:'2025-01-12',address:'14 Adeniyi Jones, Ikeja',amount:12000,escrow_released:false,created_at:'2025-01-11'},
+    {id:3,client_id:7,artisan_id:5,title:'Build wardrobe in master bedroom',trade:'Carpenter',description:'4-door built-in wardrobe, sliding doors preferred.',status:'pending',date:'2025-01-15',address:'Plot 5 Aminu Kano Crescent',amount:85000,escrow_released:false,created_at:'2025-01-12'},
+    {id:4,client_id:2,artisan_id:null,title:'Paint 3-bedroom apartment',trade:'Painter',description:'Full interior repaint — 3 beds, living, kitchen, 2 baths.',status:'open',date:null,address:'14 Adeniyi Jones, Ikeja',amount:0,escrow_released:false,created_at:'2025-01-13'},
+    {id:5,client_id:7,artisan_id:3,title:'Install new ceiling fan',trade:'Electrician',description:'Replace old ceiling fan in living room with new unit provided.',status:'completed',date:'2025-01-08',address:'Plot 5 Aminu Kano Crescent',amount:8000,escrow_released:true,rating:4,review:'Good work but came 30 mins late.',created_at:'2025-01-07'},
+  ],
+  transactions: [
+    {id:1,user_id:2,type:'debit',amount:15000,desc:'Payment — Job #1 (Electrician)',date:'2025-01-10',ref:'TXN-20250110-001'},
+    {id:2,user_id:3,type:'credit',amount:13500,desc:'Earnings — Job #1 (15% commission deducted)',date:'2025-01-10',ref:'TXN-20250110-002'},
+    {id:3,user_id:2,type:'credit',amount:50000,desc:'Wallet Top-up via Paystack',date:'2025-01-08',ref:'TXN-20250108-001'},
+    {id:4,user_id:2,type:'debit',amount:12000,desc:'Payment — Job #2 (Plumber) — In Escrow',date:'2025-01-11',ref:'TXN-20250111-001'},
+    {id:5,user_id:7,type:'debit',amount:8000,desc:'Payment — Job #5 (Electrician)',date:'2025-01-08',ref:'TXN-20250108-003'},
+  ],
+  notifications: [
+    {id:1,user_id:2,icon:'🔧',title:'Artisan En Route',body:'Fatima Garba is on the way to fix your pipe. Estimated arrival: 20 mins.',time:'10 mins ago',read:false},
+    {id:2,user_id:2,icon:'✅',title:'Job Completed',body:'Your kitchen wiring job has been marked complete. Please release payment or raise a dispute.',time:'2 days ago',read:true},
+    {id:3,user_id:3,icon:'💰',title:'Payment Received',body:'₦13,500 has been credited to your wallet for Job #1.',time:'2 days ago',read:true},
+    {id:4,user_id:3,icon:'📋',title:'New Job Offer',body:'A client near Ikeja is requesting an electrician. View and accept the job.',time:'1 hr ago',read:false},
+    {id:5,user_id:1,icon:'⚠️',title:'Artisan Needs Verification',body:'Seun Adeleke has submitted documents for review. Click to verify.',time:'30 mins ago',read:false},
+  ],
+  messages: [
+    {id:1,job_id:2,from:2,to:4,text:'Hello Fatima, are you on your way?',time:'10:05 AM'},
+    {id:2,job_id:2,from:4,to:2,text:'Yes, I am coming! About 20 minutes away, traffic on Ojuelegba.',time:'10:07 AM'},
+    {id:3,job_id:2,from:2,to:4,text:'Okay no problem, the gate will be open.',time:'10:08 AM'},
+  ],
+  nid:6,uid:8,jid:6,tid:6
+};
+
+// ── HELPERS ──
+let CU=null,CPage='dashboard';
+function H(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function gv(id){return(document.getElementById(id)||{}).value||'';}
+function sv(id,v){const el=document.getElementById(id);if(el)el.value=v;}
+function toast(msg,type='ok'){
+  const el=document.createElement('div');el.className=`toast t-${type}`;
+  el.innerHTML=`<span>${type==='ok'?'✅':type==='err'?'❌':type==='warn'?'⚠️':'ℹ️'}</span><span>${msg}</span>`;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(),3500);
+}
+function setContent(html){document.getElementById('content').innerHTML=html;}
+function getUser(id){return DB.users.find(u=>u.id===id);}
+function myJobs(){
+  if(CU.role==='client')return DB.jobs.filter(j=>j.client_id===CU.id);
+  if(CU.role==='artisan')return DB.jobs.filter(j=>j.artisan_id===CU.id);
+  return DB.jobs;
+}
+function myTxns(){return DB.transactions.filter(t=>t.user_id===CU.id);}
+function myNotifs(){return DB.notifications.filter(n=>n.user_id===CU.id);}
+function unreadCount(){return myNotifs().filter(n=>!n.read).length;}
+function badgeClass(s){return s==='completed'?'b-green':s==='active'?'b-orange':s==='pending'?'b-gold':s==='open'?'b-blue':'b-gray';}
+function numFmt(n){return Number(n).toLocaleString('en-NG');}
+function fmtDate(d){return d?new Date(d).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'}):'—';}
+
+// Modal helpers
+function showModal(title,body,wide=false){
+  const mc=document.getElementById('modal-con');
+  mc.innerHTML=`<div class="modal-bg" onclick="if(event.target===this)closeModal()">
+    <div class="modal${wide?' wide':''}">
+      <div class="modal-hd"><h3>${title}</h3><button class="modal-close" onclick="closeModal()">×</button></div>
+      <div class="modal-bd">${body}</div>
+    </div></div>`;
+  mc.style.display='block';
+}
+function closeModal(){document.getElementById('modal-con').style.display='none';}
+
+function F(lbl,id,type='text',val='',extra=''){
+  return`<div class="field"><label>${lbl}</label><input id="${id}" type="${type}" value="${H(val)}" ${extra}></div>`;
+}
+function FS(lbl,id,opts,val=''){
+  const os=opts.map(o=>{const v=typeof o==='object'?o.v:o,l=typeof o==='object'?o.l:o;return`<option value="${H(v)}"${String(v)===String(val)?'selected':''}>${H(l)}</option>`;}).join('');
+  return`<div class="field"><label>${lbl}</label><select id="${id}">${os}</select></div>`;
+}
+function FT(lbl,id,val='',rows=3){return`<div class="field"><label>${lbl}</label><textarea id="${id}" rows="${rows}">${H(val)}</textarea></div>`;}
+function kv(k,v){return`<div class="kv"><span class="k">${k}</span><span class="v">${v||'—'}</span></div>`;}
+
+// ═══════════════════════════════════════════════════════════════
+//   AUTH
+// ═══════════════════════════════════════════════════════════════
+const DEMO_ACCOUNTS=[
+  {role:'admin',label:'🛡️ Admin',email:'admin@handyhub.ng',pass:'admin123'},
+  {role:'client',label:'🏠 Client',email:'client@demo.ng',pass:'client123'},
+  {role:'artisan',label:'🔧 Artisan',email:'artisan@demo.ng',pass:'artisan123'},
+];
+
+function showSignup(preferRole='client'){
+  document.getElementById('landing').style.display='none';
+  showLoginPage(preferRole);
+}
+
+function showLoginPage(preferRole='client'){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('app').style.display='none';
+  // Build inline login
+  const loginHtml=`<div style="min-height:100vh;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;" id="auth-page">
+    <div style="width:100%;max-width:420px;" class="fade-up">
+      <div style="text-align:center;margin-bottom:30px;">
+        <div class="logo-icon" style="width:52px;height:52px;font-size:24px;margin:0 auto 12px;">🔧</div>
+        <div class="logo-text" style="font-size:24px;">Handy<span>Hub</span></div>
+        <div style="font-size:13px;color:var(--t3);margin-top:5px;">Nigeria's Trusted Artisan Platform</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:28px;">
+        <div style="display:flex;gap:6px;background:var(--bg);border-radius:10px;padding:4px;margin-bottom:22px;">
+          <button id="tab-login" onclick="authTab('login')" style="flex:1;padding:8px;border-radius:8px;border:none;font-family:var(--body);font-weight:700;font-size:13px;cursor:pointer;background:var(--green);color:#0C0F0A;">Sign In</button>
+          <button id="tab-reg" onclick="authTab('register')" style="flex:1;padding:8px;border-radius:8px;border:none;font-family:var(--body);font-weight:600;font-size:13px;cursor:pointer;background:transparent;color:var(--t2);">Create Account</button>
+        </div>
+
+        <!-- DEMO BUTTONS -->
+        <div style="margin-bottom:18px;">
+          <div style="font-size:11px;color:var(--t3);margin-bottom:8px;text-align:center;">Quick Demo Access</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+            ${DEMO_ACCOUNTS.map(a=>`<button onclick="fillDemo('${a.email}','${a.pass}')" style="background:var(--bg);border:1px solid var(--border);color:var(--t2);border-radius:8px;padding:8px 4px;font-size:11px;font-weight:700;cursor:pointer;transition:.2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">${a.label}</button>`).join('')}
+          </div>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <div id="login-form">
+          ${F('Email Address','li-email','email',DEMO_ACCOUNTS[preferRole==='admin'?0:preferRole==='artisan'?2:1].email)}
+          ${F('Password','li-pass','password',DEMO_ACCOUNTS[preferRole==='admin'?0:preferRole==='artisan'?2:1].pass)}
+          <div id="li-err" style="background:#F8717118;color:var(--red);padding:9px 12px;border-radius:8px;font-size:12px;margin-bottom:12px;display:none;"></div>
+          <button class="btn btn-green btn-lg" onclick="doLogin()">Sign In →</button>
+          <button onclick="document.getElementById('landing').style.display='block';document.getElementById('auth-page').remove();" style="width:100%;margin-top:10px;background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer;">← Back to Homepage</button>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="reg-form" style="display:none">
+          <div class="row2">
+            ${F('Full Name','rg-name','text','')}
+            ${F('Phone Number','rg-phone','tel','')}
+          </div>
+          ${F('Email Address','rg-email','email','')}
+          ${F('Password','rg-pass','password','')}
+          ${FS('Register As','rg-role',[{v:'client',l:'🏠 Client (I need artisans)'},{v:'artisan',l:'🔧 Artisan (I offer services)'}],preferRole==='artisan'?'artisan':'client')}
+          <div id="rg-artisan-extra" style="display:${preferRole==='artisan'?'block':'none'}">
+            ${FS('Your Trade','rg-trade',['Electrician','Plumber','Carpenter','Painter','AC Technician','Mechanic','Welder','Mason','Tiler','Phone Repair','IT Support','Barber/Stylist','Other'],'Electrician')}
+            ${F('Years of Experience','rg-exp','text','')}
+            ${F('Hourly Rate (₦)','rg-rate','number','')}
+          </div>
+          ${FS('State','rg-state',['Lagos','Abuja','Port Harcourt','Kano','Ibadan','Enugu','Calabar','Warri','Abeokuta','Benin City','Kaduna','Maiduguri'],'Lagos')}
+          <div id="rg-err" style="background:#F8717118;color:var(--red);padding:9px 12px;border-radius:8px;font-size:12px;margin-bottom:12px;display:none;"></div>
+          <button class="btn btn-green btn-lg" onclick="doRegister()">Create Account →</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend',loginHtml);
+  document.getElementById('rg-role').addEventListener('change',function(){
+    document.getElementById('rg-artisan-extra').style.display=this.value==='artisan'?'block':'none';
+  });
+}
+
+function authTab(tab){
+  document.getElementById('login-form').style.display=tab==='login'?'block':'none';
+  document.getElementById('reg-form').style.display=tab==='register'?'block':'none';
+  document.getElementById('tab-login').style.background=tab==='login'?'var(--green)':'transparent';
+  document.getElementById('tab-login').style.color=tab==='login'?'#0C0F0A':'var(--t2)';
+  document.getElementById('tab-reg').style.background=tab==='register'?'var(--green)':'transparent';
+  document.getElementById('tab-reg').style.color=tab==='register'?'#0C0F0A':'var(--t2)';
+}
+
+function fillDemo(email,pass){sv('li-email',email);sv('li-pass',pass);}
+
+function doLogin(){
+  const email=gv('li-email').trim().toLowerCase();
+  const pass=gv('li-pass');
+  const err=document.getElementById('li-err');
+  err.style.display='none';
+  const user=DB.users.find(u=>u.email.toLowerCase()===email&&u.password===pass);
+  if(!user){err.textContent='Invalid email or password. Try a demo account above.';err.style.display='block';return;}
+  CU=user;
+  const ap=document.getElementById('auth-page');if(ap)ap.remove();
+  initApp();
+}
+
+function doRegister(){
+  const name=gv('rg-name'),phone=gv('rg-phone'),email=gv('rg-email'),pass=gv('rg-pass'),role=gv('rg-role'),state=gv('rg-state');
+  const err=document.getElementById('rg-err');
+  err.style.display='none';
+  if(!name||!email||!pass){err.textContent='Please fill all required fields.';err.style.display='block';return;}
+  if(DB.users.find(u=>u.email.toLowerCase()===email.toLowerCase())){err.textContent='Email already registered.';err.style.display='block';return;}
+  const newUser={id:DB.uid++,role,name,email,password:pass,phone,state,avatar:name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2),joined:new Date().toISOString().split('T')[0],wallet:0,lat:6.5+Math.random()*0.2,lng:3.3+Math.random()*0.2};
+  if(role==='artisan'){Object.assign(newUser,{trade:gv('rg-trade'),experience:gv('rg-exp'),hourly_rate:parseInt(gv('rg-rate'))||0,rating:0,jobs_done:0,verified:false,available:false,doc_nin:false,doc_trade:false,doc_photo:false,bio:'',badge:''});}
+  DB.users.push(newUser);
+  CU=newUser;
+  const ap=document.getElementById('auth-page');if(ap)ap.remove();
+  toast('Welcome to HandyHub, '+name.split(' ')[0]+'! 🎉','ok');
+  initApp();
+}
+
+function doLogout(){
+  CU=null;
+  document.getElementById('app').classList.remove('show');
+  document.getElementById('app').style.display='none';
+  document.getElementById('landing').style.display='block';
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   APP INIT
+// ═══════════════════════════════════════════════════════════════
+const MENUS = {
+  admin:[['dashboard','📊','Dashboard'],['users','👥','All Users'],['artisans','🔧','Artisans'],['clients','🏠','Clients'],['jobs','📋','All Jobs'],['verify','🛡️','Verification'],['payments','💳','Payments'],['disputes','⚠️','Disputes'],['reports','📈','Reports'],['settings','⚙️','Settings']],
+  client:[['dashboard','📊','Dashboard'],['find','🔍','Find Artisans'],['my-jobs','📋','My Jobs'],['wallet','💳','Wallet'],['notifications','🔔','Notifications'],['messages','💬','Messages'],['reviews','⭐','My Reviews'],['profile','👤','Profile']],
+  artisan:[['dashboard','📊','Dashboard'],['jobs','📋','My Jobs'],['offers','🔔','Job Offers'],['wallet','💳','Wallet'],['verification','🛡️','Verification'],['notifications','🔔','Notifications'],['messages','💬','Messages'],['profile','👤','Profile']],
+};
+const TITLES={dashboard:'Dashboard',users:'User Management',artisans:'Artisan Registry',clients:'Client Directory',jobs:'Jobs & Bookings',verify:'Artisan Verification',payments:'Payments & Transactions',disputes:'Disputes & Refunds',reports:'Reports & Analytics',settings:'Platform Settings',find:'Find Artisans',wallet:'My Wallet','my-jobs':'My Jobs',notifications:'Notifications',messages:'Messages',reviews:'Reviews & Ratings',profile:'My Profile',offers:'Job Offers',verification:'My Verification'};
+
+function initApp(){
+  const app=document.getElementById('app');
+  app.style.display='flex';app.classList.add('show');
+  const u=CU;
+  document.getElementById('sb-av').textContent=u.avatar||u.name[0];
+  document.getElementById('tb-av').textContent=u.avatar||u.name[0];
+  document.getElementById('sb-name').textContent=u.name;
+  document.getElementById('sb-role').textContent=u.role;
+  buildNav();updateNotifDot();goTo('dashboard');
+}
+
+function buildNav(){
+  const m=MENUS[CU.role]||[];
+  const unread=unreadCount();
+  document.getElementById('sb-nav').innerHTML=m.map(([k,icon,lbl])=>
+    `<button class="sb-item" id="sbi-${k}" onclick="goTo('${k}')">${icon} <span>${lbl}</span>${k==='notifications'&&unread>0?`<span class="sb-badge">${unread}</span>`:''}</button>`
+  ).join('');
+}
+
+function updateNotifDot(){
+  const dot=document.getElementById('notif-dot');
+  if(dot)dot.style.display=unreadCount()>0?'block':'none';
+}
+
+function goTo(page){
+  CPage=page;
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('active'));
+  const btn=document.getElementById('sbi-'+page);if(btn)btn.classList.add('active');
+  document.getElementById('pg-title').textContent=TITLES[page]||page;
+  document.getElementById('pg-sub').textContent=new Date().toLocaleDateString('en-NG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  setContent('<div style="display:flex;align-items:center;justify-content:center;padding:80px;"><div style="width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite;"></div></div>');
+  setTimeout(()=>renderPage(page),100);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   PAGE ROUTER
+// ═══════════════════════════════════════════════════════════════
+function renderPage(p){
+  if(CU.role==='admin'){
+    if(p==='dashboard')return adminDash();
+    if(p==='users')return adminUsers();
+    if(p==='artisans')return adminArtisans();
+    if(p==='clients')return adminClients();
+    if(p==='jobs')return adminJobs();
+    if(p==='verify')return adminVerify();
+    if(p==='payments')return adminPayments();
+    if(p==='reports')return adminReports();
+    if(p==='disputes')return adminDisputes();
+    if(p==='settings')return adminSettings();
+  }
+  if(CU.role==='client'){
+    if(p==='dashboard')return clientDash();
+    if(p==='find')return clientFind();
+    if(p==='my-jobs')return clientJobs();
+    if(p==='wallet')return walletPage();
+    if(p==='notifications')return notifPage();
+    if(p==='messages')return messagesPage();
+    if(p==='reviews')return reviewsPage();
+    if(p==='profile')return profilePage();
+  }
+  if(CU.role==='artisan'){
+    if(p==='dashboard')return artisanDash();
+    if(p==='jobs')return artisanJobs();
+    if(p==='offers')return artisanOffers();
+    if(p==='wallet')return walletPage();
+    if(p==='verification')return artisanVerify();
+    if(p==='notifications')return notifPage();
+    if(p==='messages')return messagesPage();
+    if(p==='profile')return profilePage();
+  }
+  setContent('<div style="text-align:center;padding:80px;color:var(--t3);">🚧 Coming soon</div>');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   CLIENT DASHBOARD
+// ═══════════════════════════════════════════════════════════════
+function clientDash(){
+  const myJ=myJobs();
+  const active=myJ.filter(j=>j.status==='active').length;
+  const done=myJ.filter(j=>j.status==='completed').length;
+  const open=myJ.filter(j=>j.status==='open').length;
+  const nearbyArtisans=DB.users.filter(u=>u.role==='artisan'&&u.verified&&u.available).slice(0,3);
+
+  setContent(`<div class="fade-up">
+    <div class="kpi-row">
+      <div class="kpi" data-icon="📋"><div class="kpi-label">Total Jobs</div><div class="kpi-value">${myJ.length}</div><div class="kpi-sub">All time</div></div>
+      <div class="kpi" data-icon="⚡"><div class="kpi-label">Active Jobs</div><div class="kpi-value" style="color:var(--orange)">${active}</div><div class="kpi-sub">In progress</div></div>
+      <div class="kpi" data-icon="✅"><div class="kpi-label">Completed</div><div class="kpi-value" style="color:var(--green)">${done}</div><div class="kpi-sub">Successfully done</div></div>
+      <div class="kpi" data-icon="💰"><div class="kpi-label">Wallet Balance</div><div class="kpi-value" style="color:var(--gold)">₦${numFmt(CU.wallet||0)}</div><div class="kpi-sub"><a href="#" onclick="goTo('wallet')" style="color:var(--green)">Top up</a></div></div>
+    </div>
+
+    <!-- MAP + QUICK BOOK -->
+    <div class="g2" style="margin-bottom:20px">
+      <div class="card">
+        <div class="card-t">📍 Artisans Near You <span style="font-size:11px;color:var(--t3)">Ikeja, Lagos</span></div>
+        <div class="map-area">
+          <div class="map-grid"></div>
+          <div class="map-dot map-you" title="You"></div>
+          <div class="map-dot map-artisan" style="top:35%;left:60%;"><div class="map-label">Emeka 🔌</div></div>
+          <div class="map-dot map-artisan" style="top:65%;left:35%;"><div class="map-label">Fatima 🚿</div></div>
+          <div class="map-dot map-artisan" style="top:28%;left:28%;"><div class="map-label">Seun 🎨</div></div>
+          <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:11px;color:var(--t2);">🟢 You &nbsp;&nbsp; 🟩 Available Artisans</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-t">⚡ Quick Book</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          ${[['🔌','Electrician'],['🚿','Plumber'],['🪚','Carpenter'],['🎨','Painter'],['❄️','AC Tech'],['🔧','Mechanic']].map(([icon,trade])=>
+          `<button onclick="showBookModal('${trade}')" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;color:var(--t1);font-family:var(--body);transition:.2s;" onmouseover="this.style.borderColor='var(--green)'" onmouseout="this.style.borderColor='var(--border)'">
+            <div style="font-size:24px;">${icon}</div>
+            <div style="font-size:11px;font-weight:700;margin-top:4px;">${trade}</div>
+          </button>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- NEARBY ARTISANS -->
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-t">👷 Available Artisans Nearby <button class="btn btn-ghost btn-sm" onclick="goTo('find')">See All →</button></div>
+      <div class="g3">
+        ${nearbyArtisans.map(a=>artisanCard(a,true)).join('')}
+      </div>
+    </div>
+
+    <!-- RECENT JOBS -->
+    <div class="card">
+      <div class="card-t">📋 Recent Jobs <button class="btn btn-ghost btn-sm" onclick="goTo('my-jobs')">See All →</button></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Job</th><th>Trade</th><th>Artisan</th><th>Status</th><th>Amount</th><th>Date</th><th></th></tr></thead>
+          <tbody>${myJ.slice(0,4).map(j=>{const art=getUser(j.artisan_id);return`<tr>
+            <td style="font-weight:600">${H(j.title)}</td>
+            <td>${j.trade}</td>
+            <td>${art?H(art.name):'<span style="color:var(--t3)">Unassigned</span>'}</td>
+            <td><span class="badge ${badgeClass(j.status)}">${j.status}</span></td>
+            <td>₦${numFmt(j.amount)||'—'}</td>
+            <td>${fmtDate(j.created_at)}</td>
+            <td><button class="btn btn-ghost btn-sm" onclick="viewJobModal(${j.id})">View</button></td>
+          </tr>`;}).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   CLIENT FIND ARTISANS
+// ═══════════════════════════════════════════════════════════════
+function clientFind(){
+  const artisans=DB.users.filter(u=>u.role==='artisan');
+  const trades=['All',...[...new Set(artisans.map(a=>a.trade))]];
+  setContent(`<div class="fade-up">
+    <div class="search-bar">
+      <span class="si">🔍</span>
+      <input placeholder="Search by trade, name or location…" id="art-search" oninput="filterArtisans()">
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px" id="trade-filters">
+      ${trades.map(t=>`<button class="btn btn-sm btn-ghost${t==='All'?' btn-green':''}" onclick="filterByTrade(this,'${t}')">${t}</button>`).join('')}
+    </div>
+    <div class="g3" id="art-list">
+      ${artisans.map(a=>artisanCard(a,true)).join('')}
+    </div>
+  </div>`);
+}
+
+function filterByTrade(btn,trade){
+  document.querySelectorAll('#trade-filters .btn').forEach(b=>{b.className='btn btn-sm btn-ghost';});
+  btn.className='btn btn-sm btn-ghost btn-green';
+  filterArtisans(trade);
+}
+
+function filterArtisans(tradeFilter=null){
+  const q=(document.getElementById('art-search')||{}).value?.toLowerCase()||'';
+  const activeBtns=document.querySelectorAll('#trade-filters .btn-green');
+  const tf=tradeFilter||(activeBtns.length>0?activeBtns[0].textContent:'All');
+  const artisans=DB.users.filter(u=>u.role==='artisan').filter(a=>{
+    const matchTrade=tf==='All'||a.trade===tf;
+    const matchQ=!q||a.name.toLowerCase().includes(q)||a.trade?.toLowerCase().includes(q)||a.state?.toLowerCase().includes(q);
+    return matchTrade&&matchQ;
+  });
+  const list=document.getElementById('art-list');
+  if(list)list.innerHTML=artisans.length?artisans.map(a=>artisanCard(a,true)).join(''):'<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--t3)">No artisans found.</div>';
+}
+
+function artisanCard(a,showBookBtn=false){
+  const colors=['linear-gradient(135deg,#4ADE80,#22c55e)','linear-gradient(135deg,#FB923C,#ea580c)','linear-gradient(135deg,#60A5FA,#2563eb)','linear-gradient(135deg,#FBBF24,#d97706)','linear-gradient(135deg,#A78BFA,#7c3aed)'];
+  const bg=colors[a.id%colors.length];
+  const stars='★'.repeat(Math.floor(a.rating||0))+'☆'.repeat(5-Math.floor(a.rating||0));
+  return`<div class="artisan-card" onclick="viewArtisanModal(${a.id})">
+    <div class="ac-top">
+      <div class="ac-av" style="background:${bg};color:#fff">${a.avatar||a.name[0]}</div>
+      <div style="flex:1;min-width:0">
+        <div class="ac-name">${H(a.name)} ${a.verified?'<span class="verified-icon" title="Verified">✔️</span>':''}</div>
+        <div class="ac-trade">${a.trade||'—'} • ${a.lga||a.state||'—'}</div>
+      </div>
+      ${a.available?'<span class="online-dot" title="Available"></span>':'<span style="width:8px;height:8px;border-radius:50%;background:var(--t3);display:inline-block;" title="Busy"></span>'}
+    </div>
+    <div class="ac-meta">
+      <span><span class="stars">${stars.slice(0,5)}</span>&nbsp;${(a.rating||0).toFixed(1)}</span>
+      <span>✅ ${a.jobs_done||0} jobs</span>
+      <span>💼 ${a.experience||'—'}</span>
+      ${a.badge?`<span class="badge b-gold">${a.badge}</span>`:''}
+    </div>
+    ${a.hourly_rate?`<div style="margin-top:10px;font-size:12px;color:var(--green);font-weight:700;">₦${numFmt(a.hourly_rate)}/hr</div>`:''}
+    ${showBookBtn&&CU.role==='client'&&a.available?`<button class="btn btn-green btn-sm" style="margin-top:10px;width:100%;justify-content:center;" onclick="event.stopPropagation();showBookModal('${a.trade}',${a.id})">Book Now</button>`:''}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   MODALS: ARTISAN VIEW + BOOK JOB
+// ═══════════════════════════════════════════════════════════════
+function viewArtisanModal(aid){
+  const a=getUser(aid);if(!a)return;
+  const completedJobs=DB.jobs.filter(j=>j.artisan_id===aid&&j.status==='completed');
+  const reviews=completedJobs.filter(j=>j.review);
+  const stars='★'.repeat(Math.floor(a.rating||0))+'☆'.repeat(5-Math.floor(a.rating||0));
+  showModal(`👷 ${H(a.name)}`,`
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;padding:18px;background:var(--bg);border-radius:12px;">
+      <div style="width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--greend));display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:800;font-size:22px;color:#0C0F0A;flex-shrink:0">${a.avatar||a.name[0]}</div>
+      <div>
+        <div style="font-family:var(--font);font-size:17px;font-weight:800">${H(a.name)} ${a.verified?'✔️':''}</div>
+        <div style="color:var(--t3);font-size:13px">${a.trade} • ${a.lga||''}, ${a.state}</div>
+        <div style="margin-top:5px"><span class="stars">${stars}</span> <span style="font-weight:700">${(a.rating||0).toFixed(1)}</span> <span style="color:var(--t3);font-size:12px">(${completedJobs.length} jobs)</span></div>
+      </div>
+    </div>
+    ${a.bio?`<div style="font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:16px;padding:14px;background:var(--bg);border-radius:10px;">${H(a.bio)}</div>`:''}
+    <div class="g2" style="margin-bottom:16px">
+      ${kv('Hourly Rate','₦'+numFmt(a.hourly_rate||0))}
+      ${kv('Experience',a.experience||'—')}
+      ${kv('Jobs Completed',a.jobs_done||0)}
+      ${kv('Response Time','< 15 mins')}
+      ${kv('Verified',a.verified?'✔️ Yes':'❌ Not yet')}
+      ${kv('Availability',a.available?'<span style="color:var(--green)">● Available</span>':'<span style="color:var(--t3)">● Offline</span>')}
+    </div>
+    ${reviews.length>0?`<div style="margin-bottom:14px"><div style="font-weight:700;font-size:13px;margin-bottom:8px">Recent Reviews</div>
+    ${reviews.slice(0,2).map(j=>{const cl=getUser(j.client_id);return`<div style="background:var(--bg);border-radius:10px;padding:12px;margin-bottom:6px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><div style="font-size:11px;font-weight:700">${cl?.name||'Client'}</div><span class="stars">${'★'.repeat(j.rating||5)}</span></div>
+      <div style="font-size:12px;color:var(--t3)">${H(j.review||'')}</div>
+    </div>`;}).join('')}</div>`:''}
+    ${CU.role==='client'?`<div style="display:flex;gap:8px">
+      <button class="btn btn-ghost btn-md" style="flex:1;justify-content:center" onclick="closeModal();openChat(${a.id})">💬 Message</button>
+      <button class="btn btn-green btn-md" style="flex:1;justify-content:center" onclick="closeModal();showBookModal('${a.trade}',${a.id})">📋 Book Now</button>
+    </div>`:''}
+  `,true);
+}
+
+function showBookModal(trade='',artisanId=null){
+  const artisan=artisanId?getUser(artisanId):null;
+  const availableArtisans=DB.users.filter(u=>u.role==='artisan'&&u.trade===trade&&u.available&&u.verified);
+  showModal('📋 Book a Service',`
+    <div style="background:var(--bg);border-radius:10px;padding:14px;margin-bottom:16px;display:flex;align-items:center;gap:12px">
+      ${artisan?`<div style="width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--green),var(--greend));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#0C0F0A">${artisan.avatar||artisan.name[0]}</div>
+      <div><div style="font-weight:700">${H(artisan.name)}</div><div style="font-size:12px;color:var(--t3)">${artisan.trade} • ₦${numFmt(artisan.hourly_rate||0)}/hr</div></div>`
+      :`<div style="font-size:28px">${trade==='Electrician'?'🔌':trade==='Plumber'?'🚿':trade==='Carpenter'?'🪚':trade==='Painter'?'🎨':'🔧'}</div>
+      <div><div style="font-weight:700">Any Available ${trade}</div><div style="font-size:12px;color:var(--t3)">${availableArtisans.length} artisans nearby</div></div>`}
+    </div>
+    ${F('Job Title *','bk-title','text','e.g. Fix leaking kitchen sink')}
+    ${FT('Description / What needs to be done','bk-desc','',3)}
+    ${F('Your Address','bk-addr','text',CU.address||CU.state||'')}
+    ${F('Preferred Date','bk-date','date','')}
+    <div class="row2">
+      ${FS('Payment Method','bk-pay',[{v:'wallet',l:'💰 HandyHub Wallet'},{v:'transfer',l:'🏦 Bank Transfer'},{v:'cash',l:'💵 Cash on Completion'}],'wallet')}
+      ${F('Your Budget (₦)','bk-budget','number','')}
+    </div>
+    <div id="bk-err" style="background:#F8717118;color:var(--red);padding:9px 12px;border-radius:8px;font-size:12px;margin-bottom:12px;display:none;"></div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-md" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-green btn-md" onclick="confirmBooking('${trade}',${artisanId})">Confirm Booking →</button>
+    </div>`);
+}
+
+function confirmBooking(trade,artisanId){
+  const title=gv('bk-title'),desc=gv('bk-desc'),addr=gv('bk-addr'),date=gv('bk-date'),budget=parseFloat(gv('bk-budget'))||0;
+  const err=document.getElementById('bk-err');err.style.display='none';
+  if(!title||!addr){err.textContent='Please enter job title and address.';err.style.display='block';return;}
+  // Escrow payment check
+  const pay=gv('bk-pay');
+  if(pay==='wallet'&&budget>0&&(CU.wallet||0)<budget){err.textContent='Insufficient wallet balance. Please top up first.';err.style.display='block';return;}
+  const assignedArtisan=artisanId||(DB.users.find(u=>u.role==='artisan'&&u.trade===trade&&u.available&&u.verified)?.id||null);
+  const job={id:DB.jid++,client_id:CU.id,artisan_id:assignedArtisan,title,trade,description:desc,status:assignedArtisan?'pending':'open',date:date||null,address:addr,amount:budget,escrow_released:false,created_at:new Date().toISOString().split('T')[0]};
+  DB.jobs.push(job);
+  if(pay==='wallet'&&budget>0){CU.wallet=(CU.wallet||0)-budget;DB.transactions.push({id:DB.tid++,user_id:CU.id,type:'debit',amount:budget,desc:`Payment — ${title} (Escrow)`,date:new Date().toISOString().split('T')[0],ref:'TXN-'+Date.now()});}
+  if(assignedArtisan){DB.notifications.push({id:DB.nid++,user_id:assignedArtisan,icon:'📋',title:'New Job Request',body:`${CU.name} needs a ${trade}: ${title}.`,time:'Just now',read:false});}
+  closeModal();toast('Job posted! '+(assignedArtisan?'Artisan notified.':'Looking for artisans…'),'ok');
+  goTo('my-jobs');
+}
+
+function viewJobModal(jid){
+  const j=DB.jobs.find(x=>x.id===jid);if(!j)return;
+  const art=getUser(j.artisan_id);const cl=getUser(j.client_id);
+  const isClient=CU.role==='client';const canRelease=isClient&&j.status==='active'&&!j.escrow_released;
+  const canRate=isClient&&j.status==='completed'&&!j.rating;
+  showModal(`📋 Job #${j.id}`,`
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px">
+      <span class="badge ${badgeClass(j.status)}">${j.status.toUpperCase()}</span>
+      <span class="badge b-blue">${j.trade}</span>
+      ${j.escrow_released?'<span class="badge b-green">Payment Released</span>':''}
+    </div>
+    <div style="font-family:var(--font);font-size:17px;font-weight:800;margin-bottom:6px">${H(j.title)}</div>
+    ${j.description?`<p style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:14px">${H(j.description)}</p>`:''}
+    ${kv('Client',cl?.name||'—')}
+    ${kv('Artisan',art?H(art.name):'Not assigned yet')}
+    ${kv('Address',j.address||'—')}
+    ${kv('Date',fmtDate(j.date))}
+    ${kv('Amount',j.amount?'₦'+numFmt(j.amount):'TBD')}
+    ${kv('Posted',fmtDate(j.created_at))}
+    ${j.rating?`<div style="margin-top:12px;padding:12px;background:var(--bg);border-radius:10px;">
+      <div class="stars" style="font-size:18px">${'★'.repeat(j.rating)}${'☆'.repeat(5-j.rating)}</div>
+      <div style="font-size:13px;color:var(--t2);margin-top:4px">${H(j.review||'')}</div>
+    </div>`:''}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+      ${canRelease?`<button class="btn btn-green btn-md" onclick="releasePayment(${j.id})">✅ Confirm & Release Payment</button>`:''}
+      ${canRate?`<button class="btn btn-gold btn-md" onclick="closeModal();showRating(${j.id})">⭐ Rate Artisan</button>`:''}
+      ${j.artisan_id&&CU.role==='client'?`<button class="btn btn-ghost btn-md" onclick="closeModal();openChat(${j.artisan_id},${j.id})">💬 Message Artisan</button>`:''}
+      ${CU.role==='admin'?`<button class="btn btn-orange btn-md" onclick="adminAssignArtisan(${j.id})">🔧 Assign Artisan</button>`:''}
+    </div>`);
+}
+
+function releasePayment(jid){
+  const j=DB.jobs.find(x=>x.id===jid);if(!j||j.escrow_released)return;
+  j.status='completed';j.escrow_released=true;
+  const art=getUser(j.artisan_id);
+  if(art&&j.amount){const earn=Math.round(j.amount*0.85);if(art.wallet!==undefined)art.wallet+=earn;DB.transactions.push({id:DB.tid++,user_id:j.artisan_id,type:'credit',amount:earn,desc:`Earnings — Job #${j.id}`,date:new Date().toISOString().split('T')[0],ref:'TXN-'+Date.now()});DB.notifications.push({id:DB.nid++,user_id:j.artisan_id,icon:'💰',title:'Payment Received!',body:`₦${numFmt(earn)} has been credited to your wallet for "${j.title}".`,time:'Just now',read:false});}
+  closeModal();toast('Payment released to artisan! ✅','ok');goTo('my-jobs');
+}
+
+function showRating(jid){
+  const j=DB.jobs.find(x=>x.id===jid);if(!j)return;
+  let selRating=5;
+  showModal('⭐ Rate this Job',`
+    <div style="text-align:center;padding:10px 0 20px">
+      <div style="font-size:13px;color:var(--t2);margin-bottom:12px">How would you rate the work done?</div>
+      <div class="star-pick" style="justify-content:center" id="star-row">
+        ${[1,2,3,4,5].map(n=>`<span class="star on" data-n="${n}" onclick="setRating(${n})">★</span>`).join('')}
+      </div>
+      <div id="rating-lbl" style="font-size:13px;color:var(--t3);margin-top:8px">Excellent</div>
+    </div>
+    ${FT('Write a review (optional)','rv-text','',3)}
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-md" onclick="closeModal()">Skip</button>
+      <button class="btn btn-gold btn-md" onclick="submitRating(${jid})">Submit Review</button>
+    </div>`);
+  window._selRating=5;
+}
+
+function setRating(n){
+  window._selRating=n;
+  const labels=['Terrible','Poor','Okay','Good','Excellent'];
+  document.querySelectorAll('#star-row .star').forEach((s,i)=>{s.classList.toggle('on',i<n);});
+  const lbl=document.getElementById('rating-lbl');if(lbl)lbl.textContent=labels[n-1];
+}
+
+function submitRating(jid){
+  const j=DB.jobs.find(x=>x.id===jid);if(!j)return;
+  j.rating=window._selRating||5;j.review=gv('rv-text');
+  const art=getUser(j.artisan_id);
+  if(art){const artJobs=DB.jobs.filter(x=>x.artisan_id===art.id&&x.rating);const avg=artJobs.reduce((s,x)=>s+(x.rating||0),0)/artJobs.length;art.rating=Math.round(avg*10)/10;art.jobs_done=artJobs.length;}
+  closeModal();toast('Review submitted! Thank you 🙏','ok');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   CLIENT JOBS
+// ═══════════════════════════════════════════════════════════════
+function clientJobs(){
+  const jobs=myJobs();
+  const status_filters=['all','open','pending','active','completed'];
+  setContent(`<div class="fade-up">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="job-filters">
+        ${status_filters.map((s,i)=>`<button class="btn btn-sm ${i===0?'btn-green':'btn-ghost'}" onclick="filterJobs(this,'${s}')">${s.charAt(0).toUpperCase()+s.slice(1)}</button>`).join('')}
+      </div>
+      <button class="btn btn-green btn-sm" onclick="showBookModal()">+ Post New Job</button>
+    </div>
+    <div id="jobs-list">
+      ${jobs.map(j=>jobRow(j)).join('')}
+      ${jobs.length===0?'<div style="text-align:center;padding:50px;color:var(--t3)">No jobs yet. <a href="#" onclick="showBookModal()" style="color:var(--green)">Post your first job →</a></div>':''}
+    </div>
+  </div>`);
+}
+
+function filterJobs(btn,status){
+  document.querySelectorAll('#job-filters .btn').forEach(b=>{b.className='btn btn-sm btn-ghost';});
+  btn.className='btn btn-sm btn-green';
+  const jobs=myJobs().filter(j=>status==='all'||j.status===status);
+  document.getElementById('jobs-list').innerHTML=jobs.map(j=>jobRow(j)).join('')||'<div style="text-align:center;padding:50px;color:var(--t3)">No jobs found.</div>';
+}
+
+function jobRow(j){
+  const art=getUser(j.artisan_id);
+  const cl=getUser(j.client_id);
+  return`<div class="card" style="margin-bottom:12px;cursor:pointer" onclick="viewJobModal(${j.id})">
+    <div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap">
+      <div style="font-size:32px">${j.trade==='Electrician'?'🔌':j.trade==='Plumber'?'🚿':j.trade==='Carpenter'?'🪚':j.trade==='Painter'?'🎨':'🔧'}</div>
+      <div style="flex:1;min-width:200px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+          <span style="font-weight:700;font-size:14px">${H(j.title)}</span>
+          <span class="badge ${badgeClass(j.status)}">${j.status}</span>
+          ${j.escrow_released?'<span class="badge b-blue">Paid</span>':''}
+        </div>
+        <div style="font-size:12px;color:var(--t3);display:flex;gap:12px;flex-wrap:wrap">
+          <span>📍 ${j.address||'—'}</span>
+          <span>📅 ${fmtDate(j.created_at)}</span>
+          ${art?`<span>👷 ${H(art.name)}</span>`:'<span style="color:var(--orange)">👷 Awaiting artisan</span>'}
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-weight:700;color:var(--gold)">${j.amount?'₦'+numFmt(j.amount):'—'}</div>
+        ${j.rating?`<div class="stars">${'★'.repeat(j.rating)}</div>`:''}
+      </div>
+    </div>
+    ${j.status==='active'&&!j.escrow_released?`
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:8px">
+      <button class="btn btn-green btn-sm" onclick="event.stopPropagation();releasePayment(${j.id})">✅ Confirm & Release Payment</button>
+      <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();openChat(${j.artisan_id},${j.id})">💬 Chat</button>
+    </div>`:''}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   ARTISAN DASHBOARD
+// ═══════════════════════════════════════════════════════════════
+function artisanDash(){
+  const myJ=myJobs();const active=myJ.filter(j=>j.status==='active').length;const done=myJ.filter(j=>j.status==='completed').length;
+  const earnings=DB.transactions.filter(t=>t.user_id===CU.id&&t.type==='credit').reduce((s,t)=>s+t.amount,0);
+  const t=CU;
+  setContent(`<div class="fade-up">
+    <div style="background:linear-gradient(135deg,var(--bg2),var(--bg3));border:1px solid #4ADE8030;border-radius:18px;padding:22px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="width:58px;height:58px;border-radius:14px;background:linear-gradient(135deg,var(--green),var(--greend));display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:800;font-size:22px;color:#0C0F0A;flex-shrink:0">${t.avatar||t.name[0]}</div>
+      <div style="flex:1">
+        <div style="font-family:var(--font);font-size:18px;font-weight:800">${H(t.name)} ${t.verified?'<span style="color:var(--blue)">✔️</span>':'<span style="color:var(--orange);font-size:12px">(Not Verified)</span>'}</div>
+        <div style="font-size:13px;color:var(--t3)">${t.trade||'—'} • ${t.lga||''}, ${t.state}</div>
+        <div style="display:flex;gap:12px;margin-top:6px;flex-wrap:wrap">
+          <span class="stars">${'★'.repeat(Math.floor(t.rating||0))}</span>
+          <span style="font-size:12px;font-weight:700">${(t.rating||0).toFixed(1)} rating</span>
+          <span style="font-size:12px;color:var(--t3)">• ${t.jobs_done||0} jobs done</span>
+          ${t.badge?`<span class="badge b-gold">${t.badge}</span>`:''}
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <div style="width:40px;height:22px;background:${t.available?'var(--green)':'var(--border)'};border-radius:100px;position:relative;transition:.2s;" onclick="toggleAvailability()">
+            <div style="width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:3px;${t.available?'right:3px':'left:3px'};transition:.2s;"></div>
+          </div>
+          <span style="font-size:13px;font-weight:700;color:${t.available?'var(--green)':'var(--t3)'}">${t.available?'Available':'Offline'}</span>
+        </label>
+        ${!t.verified?`<button class="btn btn-orange btn-sm" onclick="goTo('verification')">⚠️ Get Verified</button>`:''}
+      </div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi" data-icon="📋"><div class="kpi-label">Active Jobs</div><div class="kpi-value" style="color:var(--orange)">${active}</div></div>
+      <div class="kpi" data-icon="✅"><div class="kpi-label">Completed</div><div class="kpi-value" style="color:var(--green)">${done}</div></div>
+      <div class="kpi" data-icon="💰"><div class="kpi-label">Total Earned</div><div class="kpi-value" style="color:var(--gold)">₦${numFmt(earnings)}</div><div class="kpi-sub">After 15% commission</div></div>
+      <div class="kpi" data-icon="💳"><div class="kpi-label">Wallet</div><div class="kpi-value" style="color:var(--green)">₦${numFmt(CU.wallet||0)}</div></div>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-t">📋 Active Jobs</div>
+        ${myJ.filter(j=>['active','pending'].includes(j.status)).map(j=>{const cl=getUser(j.client_id);return`<div style="padding:10px 0;border-bottom:1px solid var(--border)" onclick="viewJobModal(${j.id})" style="cursor:pointer">
+          <div style="display:flex;align-items:center;gap:10px;justify-content:space-between">
+            <div><div style="font-size:13px;font-weight:700">${H(j.title)}</div>
+            <div style="font-size:11px;color:var(--t3)">📍 ${j.address} • ${cl?.name||'Client'}</div></div>
+            <span class="badge ${badgeClass(j.status)}">${j.status}</span>
+          </div>
+        </div>`;}).join('')||'<div style="color:var(--t3);font-size:13px;padding:20px 0;text-align:center">No active jobs</div>'}
+      </div>
+      <div class="card">
+        <div class="card-t">📍 My Location</div>
+        <div class="map-area">
+          <div class="map-grid"></div>
+          <div class="map-dot map-you" style="background:var(--orange);color:var(--orange)" title="You (Artisan)"></div>
+          <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:11px;color:var(--t2);">🟠 Your location • Nearby clients shown</div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" onclick="toast('Location updated!','ok')">📍 Update Location</button>
+        </div>
+      </div>
+    </div>
+  </div>`);
+}
+
+function toggleAvailability(){
+  CU.available=!CU.available;const u=DB.users.find(x=>x.id===CU.id);if(u)u.available=CU.available;
+  toast(CU.available?'You are now Available 🟢':'You are now Offline 🔴',CU.available?'ok':'warn');
+  goTo('dashboard');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   ARTISAN JOBS
+// ═══════════════════════════════════════════════════════════════
+function artisanJobs(){
+  const jobs=myJobs();
+  setContent(`<div class="fade-up">
+    <div class="card-t page-title">My Jobs</div>
+    ${jobs.map(j=>{const cl=getUser(j.client_id);return`<div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:5px">
+            <span style="font-weight:700;font-size:14px">${H(j.title)}</span>
+            <span class="badge ${badgeClass(j.status)}">${j.status}</span>
+          </div>
+          <div style="font-size:12px;color:var(--t3)">👤 ${cl?.name||'—'} • 📍 ${j.address||'—'} • 📅 ${fmtDate(j.date||j.created_at)}</div>
+          ${j.description?`<p style="font-size:12px;color:var(--t2);margin-top:5px">${H(j.description)}</p>`:''}
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;color:var(--gold)">${j.amount?'₦'+numFmt(j.amount):'TBD'}</div>
+          ${j.rating?`<div class="stars">${'★'.repeat(j.rating)}</div>`:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        ${j.status==='pending'?`<button class="btn btn-green btn-sm" onclick="updateJobStatus(${j.id},'active')">✅ Accept Job</button><button class="btn btn-red btn-sm" onclick="updateJobStatus(${j.id},'cancelled')">✗ Decline</button>`:''}
+        ${j.status==='active'?`<button class="btn btn-orange btn-sm" onclick="updateJobStatus(${j.id},'completed')">🏁 Mark Complete</button>`:''}
+        ${j.client_id?`<button class="btn btn-ghost btn-sm" onclick="openChat(${j.client_id},${j.id})">💬 Chat Client</button>`:''}
+      </div>
+    </div>`;}).join('')||'<div style="text-align:center;padding:60px;color:var(--t3)">No jobs yet. Make sure you\'re available to receive offers.</div>'}
+  </div>`);
+}
+
+function updateJobStatus(jid,status){
+  const j=DB.jobs.find(x=>x.id===jid);if(!j)return;
+  j.status=status;
+  if(status==='completed'&&j.client_id){DB.notifications.push({id:DB.nid++,user_id:j.client_id,icon:'✅',title:'Job Marked Complete',body:`${CU.name} has completed: "${j.title}". Please release payment or raise a dispute.`,time:'Just now',read:false});}
+  toast(`Job ${status}!`,'ok');goTo('jobs');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   ARTISAN OFFERS (open jobs matching their trade)
+// ═══════════════════════════════════════════════════════════════
+function artisanOffers(){
+  const offers=DB.jobs.filter(j=>j.status==='open'&&j.trade===CU.trade&&j.artisan_id===null);
+  setContent(`<div class="fade-up">
+    <div class="page-title">🔔 Available Job Offers</div>
+    <div style="font-size:13px;color:var(--t3);margin-bottom:20px">Jobs matching your trade: <strong style="color:var(--green)">${CU.trade}</strong></div>
+    ${offers.map(j=>{const cl=getUser(j.client_id);return`<div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div>
+          <div style="font-weight:700;font-size:14px;margin-bottom:4px">${H(j.title)}</div>
+          <div style="font-size:12px;color:var(--t3)">📍 ${j.address||'—'} • Posted ${fmtDate(j.created_at)}</div>
+          ${j.description?`<p style="font-size:12px;color:var(--t2);margin-top:5px">${H(j.description)}</p>`:''}
+        </div>
+        <div style="text-align:right">
+          ${j.amount?`<div style="font-weight:700;color:var(--gold)">₦${numFmt(j.amount)} budget</div>`:'<div style="color:var(--t3);font-size:12px">Budget: TBD</div>'}
+          <div style="font-size:11px;color:var(--t3);margin-top:3px">Client: ${cl?.name||'—'}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-green btn-sm" onclick="acceptOffer(${j.id})">✅ Accept This Job</button>
+        <button class="btn btn-ghost btn-sm" onclick="toast('Offer ignored','warn')">Skip</button>
+      </div>
+    </div>`;}).join('')||`<div style="text-align:center;padding:60px">
+      <div style="font-size:48px;margin-bottom:12px">🔔</div>
+      <div style="color:var(--t3)">No open job offers right now.<br>Make sure you're set as Available to receive new requests.</div>
+    </div>`}
+  </div>`);
+}
+
+function acceptOffer(jid){
+  const j=DB.jobs.find(x=>x.id===jid);if(!j)return;
+  j.artisan_id=CU.id;j.status='active';
+  DB.notifications.push({id:DB.nid++,user_id:j.client_id,icon:'🔧',title:'Artisan Assigned!',body:`${CU.name} has accepted your job: "${j.title}". They will be in touch shortly.`,time:'Just now',read:false});
+  toast('Job accepted! Client notified. 🎉','ok');goTo('jobs');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   ARTISAN VERIFICATION
+// ═══════════════════════════════════════════════════════════════
+function artisanVerify(){
+  const u=CU;
+  const steps=[
+    {icon:'🪪',title:'National Identification Number (NIN)',desc:'Upload a clear photo of your NIN slip or NIN card.',key:'doc_nin'},
+    {icon:'🏆',title:'Trade Certificate or Proof of Skill',desc:'A certificate, award, or letter from an employer confirming your trade.',key:'doc_trade'},
+    {icon:'🤳',title:'Profile Photo',desc:'Clear, recent passport-style photo of your face.',key:'doc_photo'},
+  ];
+  setContent(`<div class="fade-up" style="max-width:600px">
+    <div class="page-title">🛡️ Identity & Skill Verification</div>
+    <div class="card" style="margin-bottom:18px;border-color:#4ADE8030;background:linear-gradient(135deg,#1C2118,#1E2519)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-size:36px">${u.verified?'✅':'⏳'}</span>
+        <div>
+          <div style="font-weight:700;font-size:15px">${u.verified?'You are fully verified!':'Verification Pending'}</div>
+          <div style="font-size:12px;color:var(--t3)">${u.verified?'Your profile shows a verified badge and you rank higher in search results.':'Submit all required documents below to get verified and earn client trust.'}</div>
+        </div>
+      </div>
+    </div>
+    ${steps.map(s=>`<div class="verif-step">
+      <div class="vs-icon">${s.icon}</div>
+      <div style="flex:1">
+        <div class="vs-t">${s.title}</div>
+        <div class="vs-d">${s.desc}</div>
+      </div>
+      <div class="vs-status">
+        ${u[s.key]?`<span class="badge b-green">✅ Submitted</span>`:`<button class="btn btn-ghost btn-sm" onclick="submitDoc('${s.key}','${s.title}')">Upload</button>`}
+      </div>
+    </div>`).join('')}
+    <div style="margin-top:20px">
+      ${!u.verified&&u.doc_nin&&u.doc_trade&&u.doc_photo?`<button class="btn btn-orange btn-lg" onclick="submitForReview()">🚀 Submit for Admin Review</button>`:`<div style="font-size:12px;color:var(--t3);padding:12px;background:var(--bg);border-radius:8px">Complete all 3 steps above to submit for review. Admin will verify within 24 hours.</div>`}
+    </div>
+  </div>`);
+}
+
+function submitDoc(key,title){
+  const u=DB.users.find(x=>x.id===CU.id);
+  if(u)u[key]=true;CU[key]=true;
+  toast(`${title} — Submitted successfully ✅`,'ok');goTo('verification');
+}
+
+function submitForReview(){
+  DB.notifications.push({id:DB.nid++,user_id:1,icon:'⚠️',title:'Verification Request',body:`${CU.name} has submitted all documents for verification. Please review.`,time:'Just now',read:false});
+  toast('Submitted for review! Admin will verify within 24 hours.','ok');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   WALLET
+// ═══════════════════════════════════════════════════════════════
+function walletPage(){
+  const txns=myTxns();
+  const total_in=txns.filter(t=>t.type==='credit').reduce((s,t)=>s+t.amount,0);
+  const total_out=txns.filter(t=>t.type==='debit').reduce((s,t)=>s+t.amount,0);
+  setContent(`<div class="fade-up">
+    <div class="wallet-card" style="margin-bottom:20px">
+      <div class="wallet-lbl">💳 Available Balance</div>
+      <div class="wallet-bal">₦${numFmt(CU.wallet||0)}</div>
+      <div class="wallet-acct">HandyHub Wallet • ${CU.name}</div>
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button class="btn btn-green btn-md" onclick="showTopUp()">+ Top Up</button>
+        ${CU.role==='artisan'?`<button class="btn btn-ghost btn-md" onclick="showWithdraw()">↑ Withdraw</button>`:''}
+      </div>
+    </div>
+
+    <div class="g2" style="margin-bottom:20px">
+      <div class="kpi" data-icon="↓"><div class="kpi-label">Total Received</div><div class="kpi-value kpi-up">₦${numFmt(total_in)}</div></div>
+      <div class="kpi" data-icon="↑"><div class="kpi-label">Total Spent</div><div class="kpi-value kpi-down">₦${numFmt(total_out)}</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-t">📊 Transaction History</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Description</th><th>Type</th><th>Amount</th><th>Date</th><th>Reference</th></tr></thead>
+          <tbody>
+            ${txns.length===0?'<tr><td colspan="5" class="empty-td">No transactions yet.</td></tr>':''}
+            ${txns.map(t=>`<tr>
+              <td style="font-weight:600">${H(t.desc)}</td>
+              <td><span class="badge ${t.type==='credit'?'b-green':'b-red'}">${t.type==='credit'?'↓ Credit':'↑ Debit'}</span></td>
+              <td style="font-weight:700;color:${t.type==='credit'?'var(--green)':'var(--red)'};">${t.type==='credit'?'+':'−'}₦${numFmt(t.amount)}</td>
+              <td>${fmtDate(t.date)}</td>
+              <td style="font-size:10px;color:var(--t3)">${t.ref}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`);
+}
+
+function showTopUp(){
+  showModal('💳 Top Up Wallet',`
+    <div style="margin-bottom:16px">
+      <div class="pay-method sel" id="pm-paystack" onclick="selectPM('paystack')">
+        <input type="radio" name="pm" checked> <span class="pm-icon">💳</span>
+        <div><div class="pm-title">Paystack</div><div class="pm-sub">Debit/Credit Card, Bank Transfer, USSD</div></div>
+      </div>
+      <div class="pay-method" id="pm-flutterwave" onclick="selectPM('flutterwave')">
+        <input type="radio" name="pm"> <span class="pm-icon">🦋</span>
+        <div><div class="pm-title">Flutterwave</div><div class="pm-sub">Card, Bank, Mobile Money</div></div>
+      </div>
+      <div class="pay-method" id="pm-transfer" onclick="selectPM('transfer')">
+        <input type="radio" name="pm"> <span class="pm-icon">🏦</span>
+        <div><div class="pm-title">Direct Bank Transfer</div><div class="pm-sub">Transfer to HandyHub Wallet Account</div></div>
+      </div>
+    </div>
+    ${F('Amount to Top Up (₦)','topup-amt','number','5000')}
+    <div style="background:var(--bg);border-radius:8px;padding:12px;font-size:12px;color:var(--t3);margin-bottom:14px">
+      🔒 Your payment is processed securely. HandyHub does not store card details.
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-md" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-green btn-md" onclick="processTopup()">Pay Now →</button>
+    </div>`);
+}
+
+function selectPM(id){document.querySelectorAll('.pay-method').forEach(el=>{el.classList.remove('sel');});document.getElementById('pm-'+id)?.classList.add('sel');}
+function processTopup(){
+  const amt=parseFloat(gv('topup-amt'));
+  if(!amt||amt<500){toast('Minimum top-up is ₦500','err');return;}
+  const u=DB.users.find(x=>x.id===CU.id);if(u)u.wallet=(u.wallet||0)+amt;CU.wallet=(CU.wallet||0)+amt;
+  DB.transactions.push({id:DB.tid++,user_id:CU.id,type:'credit',amount:amt,desc:'Wallet Top-up via Paystack',date:new Date().toISOString().split('T')[0],ref:'TXN-'+Date.now()});
+  closeModal();toast(`₦${numFmt(amt)} added to your wallet! ✅`,'ok');walletPage();
+}
+
+function showWithdraw(){
+  showModal('💸 Withdraw Funds',`
+    <div class="wallet-card" style="margin-bottom:16px">
+      <div class="wallet-lbl">Available Balance</div>
+      <div class="wallet-bal" style="font-size:28px">₦${numFmt(CU.wallet||0)}</div>
+    </div>
+    ${F('Withdrawal Amount (₦)','wd-amt','number','')}
+    ${F('Account Name','wd-acct-name','text',CU.name)}
+    ${F('Account Number','wd-acct-no','text','')}
+    ${FS('Bank','wd-bank',['Access Bank','GTBank','Zenith Bank','First Bank','UBA','Opay','Kuda Bank','Palmpay','Sterling Bank','Polaris Bank'],'GTBank')}
+    <div style="font-size:11px;color:var(--t3);margin-bottom:14px">⏱️ Withdrawals are processed within 24 hours. Min: ₦1,000.</div>
+    <div class="modal-ft">
+      <button class="btn btn-ghost btn-md" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-green btn-md" onclick="processWithdraw()">Withdraw</button>
+    </div>`);
+}
+
+function processWithdraw(){
+  const amt=parseFloat(gv('wd-amt'));const bank=gv('wd-bank');const acct=gv('wd-acct-no');
+  if(!amt||amt<1000){toast('Minimum withdrawal is ₦1,000','err');return;}
+  if(!acct||acct.length<10){toast('Enter a valid 10-digit account number','err');return;}
+  if(amt>(CU.wallet||0)){toast('Insufficient balance','err');return;}
+  const u=DB.users.find(x=>x.id===CU.id);if(u)u.wallet-=amt;CU.wallet-=amt;
+  DB.transactions.push({id:DB.tid++,user_id:CU.id,type:'debit',amount:amt,desc:`Withdrawal to ${bank} — ${acct}`,date:new Date().toISOString().split('T')[0],ref:'WD-'+Date.now()});
+  closeModal();toast(`₦${numFmt(amt)} withdrawal initiated. Check your account in 24hrs ✅`,'ok');walletPage();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   NOTIFICATIONS
+// ═══════════════════════════════════════════════════════════════
+function notifPage(){
+  const notifs=myNotifs();
+  notifs.forEach(n=>n.read=true);updateNotifDot();buildNav();
+  setContent(`<div class="fade-up">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="page-title">Notifications</div>
+      <button class="btn btn-ghost btn-sm" onclick="notifs.forEach(n=>n.read=true);toast('All cleared','ok')">Mark all read</button>
+    </div>
+    ${notifs.length?notifs.map(n=>`<div class="notif-item" style="${!n.read?'border-color:var(--orange);background:#FB923C08;':''}">
+      <div class="notif-icon">${n.icon}</div>
+      <div style="flex:1">
+        <div class="notif-title">${H(n.title)}</div>
+        <div class="notif-body">${H(n.body)}</div>
+        <div class="notif-time">🕐 ${n.time}</div>
+      </div>
+      ${!n.read?'<div class="notif-dot-badge"></div>':''}
+    </div>`).join(''):'<div style="text-align:center;padding:60px;color:var(--t3)">🔔 No notifications</div>'}
+  </div>`);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   MESSAGES / CHAT
+// ═══════════════════════════════════════════════════════════════
+function messagesPage(){
+  // Get unique conversations
+  const userIds=new Set();
+  DB.messages.forEach(m=>{if(m.from===CU.id)userIds.add(m.to);if(m.to===CU.id)userIds.add(m.from);});
+  const convos=[...userIds].map(uid=>getUser(uid)).filter(Boolean);
+  setContent(`<div class="fade-up">
+    <div class="page-title">💬 Messages</div>
+    <div class="g2">
+      <div class="card" style="padding:0">
+        ${convos.length?convos.map(u=>{const last=DB.messages.filter(m=>(m.from===CU.id&&m.to===u.id)||(m.from===u.id&&m.to===CU.id)).slice(-1)[0];return`<div style="padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;gap:12px;align-items:center;transition:.15s" onclick="openChat(${u.id})" onmouseover="this.style.background='var(--card2)'" onmouseout="this.style.background=''">
+          <div class="sb-av" style="font-size:13px">${u.avatar||u.name[0]}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:13px">${H(u.name)}</div>
+            <div style="font-size:11px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${H(last?.text||'—')}</div>
+          </div>
+          <div style="font-size:10px;color:var(--t3)">${last?.time||''}</div>
+        </div>`;}).join(''):`<div style="text-align:center;padding:50px;color:var(--t3)">No messages yet.</div>`}
+      </div>
+      <div class="card" id="chat-panel">
+        <div style="text-align:center;padding:50px;color:var(--t3)">Select a conversation</div>
+      </div>
+    </div>
+  </div>`);
+}
+
+function openChat(toUserId,jobId=null){
+  const other=getUser(toUserId);if(!other)return;
+  // If not on messages page, go there first
+  if(CPage!=='messages'){goTo('messages');setTimeout(()=>renderChatPanel(toUserId,jobId),200);return;}
+  renderChatPanel(toUserId,jobId);
+}
+
+function renderChatPanel(toUserId,jobId=null){
+  const other=getUser(toUserId);if(!other)return;
+  const msgs=DB.messages.filter(m=>(m.from===CU.id&&m.to===toUserId)||(m.from===toUserId&&m.to===CU.id));
+  const panel=document.getElementById('chat-panel');if(!panel)return;
+  panel.innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+    <div class="sb-av" style="font-size:13px">${other.avatar||other.name[0]}</div>
+    <div><div style="font-weight:700">${H(other.name)}</div><div style="font-size:11px;color:var(--t3)">${other.role}</div></div>
+  </div>
+  <div class="chat-msgs" id="chat-msgs-${toUserId}">
+    ${msgs.map(m=>`<div class="msg ${m.from===CU.id?'msg-out':'msg-in'}">
+      <div>${H(m.text)}</div>
+      <div style="font-size:9px;opacity:.6;margin-top:3px;text-align:${m.from===CU.id?'right':'left'}">${m.time}</div>
+    </div>`).join('')}
+  </div>
+  <div class="chat-inp">
+    <input id="chat-inp-${toUserId}" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMsg(${toUserId},${jobId||0})">
+    <button class="btn btn-green btn-sm" onclick="sendMsg(${toUserId},${jobId||0})">Send</button>
+  </div>`;
+  const chatEl=document.getElementById(`chat-msgs-${toUserId}`);
+  if(chatEl)chatEl.scrollTop=chatEl.scrollHeight;
+}
+
+function sendMsg(toUserId,jobId){
+  const inpId=`chat-inp-${toUserId}`;const text=gv(inpId);if(!text.trim())return;
+  const now=new Date();const time=now.toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit'});
+  DB.messages.push({id:Date.now(),job_id:jobId||null,from:CU.id,to:toUserId,text:text.trim(),time});
+  sv(inpId,'');renderChatPanel(toUserId,jobId);
+  DB.notifications.push({id:DB.nid++,user_id:toUserId,icon:'💬',title:`New message from ${CU.name}`,body:text.slice(0,80),time:'Just now',read:false});
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   REVIEWS PAGE
+// ═══════════════════════════════════════════════════════════════
+function reviewsPage(){
+  const ratedJobs=DB.jobs.filter(j=>j.client_id===CU.id&&j.rating);
+  setContent(`<div class="fade-up">
+    <div class="page-title">⭐ My Reviews</div>
+    ${ratedJobs.length?ratedJobs.map(j=>{const art=getUser(j.artisan_id);return`<div class="card" style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <div>
+          <div style="font-weight:700;font-size:14px">${H(j.title)}</div>
+          <div style="font-size:12px;color:var(--t3)">Artisan: ${art?.name||'—'} • ${fmtDate(j.date||j.created_at)}</div>
+        </div>
+        <div class="stars" style="font-size:20px">${'★'.repeat(j.rating||0)}${'☆'.repeat(5-(j.rating||0))}</div>
+      </div>
+      ${j.review?`<p style="font-size:13px;color:var(--t2);line-height:1.6;background:var(--bg);border-radius:8px;padding:10px">"${H(j.review)}"</p>`:''}
+      <div style="font-size:12px;color:var(--gold);margin-top:8px">₦${numFmt(j.amount)}</div>
+    </div>`;}).join(''):`<div style="text-align:center;padding:60px;color:var(--t3)">No reviews yet. Complete a job to leave a review.</div>`}
+  </div>`);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   PROFILE PAGE
+// ═══════════════════════════════════════════════════════════════
+function profilePage(){
+  const u=CU;
+  setContent(`<div class="fade-up" style="max-width:580px">
+    <div class="page-title">👤 My Profile</div>
+    <div class="card" style="margin-bottom:18px;background:linear-gradient(135deg,var(--bg2),var(--bg3));border-color:#4ADE8025">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="width:70px;height:70px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--greend));display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:800;font-size:26px;color:#0C0F0A;flex-shrink:0">${u.avatar||u.name[0]}</div>
+        <div>
+          <div style="font-family:var(--font);font-size:20px;font-weight:800">${H(u.name)}</div>
+          <div style="font-size:13px;color:var(--t3);margin-top:3px">${u.email} • ${u.role}</div>
+          ${u.role==='artisan'?`<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-gold">${u.trade||'—'}</span>${u.verified?'<span class="badge b-green">✔️ Verified</span>':'<span class="badge b-orange">⚠️ Unverified</span>'}</div>`:''}
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-t">✏️ Edit Profile</div>
+      <div class="row2">
+        ${F('Full Name','pf-name','text',u.name)}
+        ${F('Phone Number','pf-phone','tel',u.phone||'')}
+      </div>
+      ${F('Email Address','pf-email','email',u.email)}
+      ${F('Home Address / Area','pf-addr','text',u.address||'')}
+      ${FS('State','pf-state',['Lagos','Abuja','Port Harcourt','Kano','Ibadan','Enugu','Calabar','Warri','Abeokuta','Benin City','Kaduna'],u.state||'Lagos')}
+      ${u.role==='artisan'?`
+        ${FS('Trade / Profession','pf-trade',['Electrician','Plumber','Carpenter','Painter','AC Technician','Mechanic','Welder','Mason','Tiler','Phone Repair','IT Support','Barber/Stylist'],u.trade||'Electrician')}
+        ${F('Years of Experience','pf-exp','text',u.experience||'')}
+        ${F('Hourly Rate (₦)','pf-rate','number',u.hourly_rate||0)}
+        ${F('Bio','pf-bio','text',u.bio||'')}
+      `:''}
+      <div style="background:var(--bg);border-radius:10px;padding:14px;margin-bottom:14px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:10px">🔐 Change Password</div>
+        ${F('Current Password','pf-oldpass','password','')}
+        ${F('New Password','pf-newpass','password','')}
+      </div>
+      <button class="btn btn-green btn-lg" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>`);
+}
+
+function saveProfile(){
+  const name=gv('pf-name'),phone=gv('pf-phone'),state=gv('pf-state'),addr=gv('pf-addr');
+  if(!name){toast('Name is required','err');return;}
+  const u=DB.users.find(x=>x.id===CU.id);
+  const upd={name,phone,state,address:addr};
+  if(CU.role==='artisan'){Object.assign(upd,{trade:gv('pf-trade'),experience:gv('pf-exp'),hourly_rate:parseInt(gv('pf-rate'))||0,bio:gv('pf-bio')});}
+  const newpass=gv('pf-newpass');if(newpass)upd.password=newpass;
+  if(u)Object.assign(u,upd);Object.assign(CU,upd);
+  document.getElementById('sb-name').textContent=name.split(' ').slice(0,2).join(' ');
+  document.getElementById('sb-av').textContent=name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('tb-av').textContent=name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  toast('Profile updated! ✅','ok');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//   ADMIN DASHBOARD
+// ═══════════════════════════════════════════════════════════════
+function adminDash(){
+  const clients=DB.users.filter(u=>u.role==='client').length;
+  const artisans=DB.users.filter(u=>u.role==='artisan');
+  const verified=artisans.filter(a=>a.verified).length;
+  const jobs=DB.jobs;const total_txn=DB.transactions.reduce((s,t)=>s+(t.type==='credit'?t.amount:0),0);
+  const open=jobs.filter(j=>j.status==='open').length;const active=jobs.filter(j=>j.status==='active').length;const done=jobs.filter(j=>j.status==='completed').length;
+  setContent(`<div class="fade-up">
+    <div class="kpi-row">
+      <div class="kpi" data-icon="🔧"><div class="kpi-label">Total Artisans</div><div class="kpi-value" style="color:var(--green)">${artisans.length}</div><div class="kpi-sub kpi-up">${verified} verified</div></div>
+      <div class="kpi" data-icon="🏠"><div class="kpi-label">Clients</div><div class="kpi-value" style="color:var(--blue)">${clients}</div></div>
+      <div class="kpi" data-icon="📋"><div class="kpi-label">Total Jobs</div><div class="kpi-value">${jobs.length}</div><div class="kpi-sub">${active} active, ${open} open</div></div>
+      <div class="kpi" data-icon="✅"><div class="kpi-label">Completed Jobs</div><div class="kpi-value" style="color:var(--green)">${done}</div></div>
+      <div class="kpi" data-icon="💰"><div class="kpi-label">Platform Revenue</div><div class="kpi-value" style="color:var(--gold)">₦${numFmt(Math.round(total_txn*0.15))}</div><div class="kpi-sub">15% commission</div></div>
+    </div>
+
+    <div class="g2" style="margin-bottom:18px">
+      <div class="card">
+        <div class="card-t">⚠️ Pending Actions</div>
+        ${DB.users.filter(u=>u.role==='artisan'&&!u.verified&&(u.doc_nin||u.doc_trade||u.doc_photo)).map(a=>`<div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div><div style="font-size:13px;font-weight:700">${H(a.name)}</div><div style="font-size:11px;color:var(--t3)">${a.trade} • Verification pending</div></div>
+          <button class="btn btn-orange btn-sm" onclick="verifyArtisan(${a.id})">Verify</button>
+        </div>`).join('')||'<div style="color:var(--t3);font-size:13px;padding:20px;text-align:center">No pending actions</div>'}
+      </div>
+      <div class="card">
+        <div class="card-t">📊 Job Status</div>
+        ${[['Open',open,'b-blue'],['Active',active,'b-orange'],['Completed',done,'b-green'],['Pending',jobs.filter(j=>j.status==='pending').length,'b-gold']].map(([l,n,b])=>`<div class="kv">${kv(l,`<span class="badge ${b}">${n}</span>`)}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-t">📋 Recent Jobs <button class="btn btn-ghost btn-sm" onclick="goTo('jobs')">See All →</button></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Title</th><th>Trade</th><th>Client</th><th>Artisan</th><th>Status</th><th>Amount</th><th></th></tr></thead>
+          <tbody>${DB.jobs.slice(0,5).map(j=>{const art=getUser(j.artisan_id);const cl=getUser(j.client_id);return`<tr>
+            <td style="font-weight:600;max-width:180px">${H(j.title)}</td><td>${j.trade}</td>
+            <td>${cl?.name||'—'}</td><td>${art?H(art.name):'<span style="color:var(--t3)">Unassigned</span>'}</td>
+            <td><span class="badge ${badgeClass(j.status)}">${j.status}</span></td>
+            <td>₦${numFmt(j.amount||0)}</td>
+            <td><button class="btn btn-ghost btn-sm" onclick="viewJobModal(${j.id})">View</button></td>
+          </tr>`;}).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>`);
+}
+
+// ADMIN ARTISANS
+function adminArtisans(){
+  const artisans=DB.users.filter(u=>u.role==='artisan');
+  setContent(`<div class="fade-up">
+    <div style="display:flex;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px">
+      <div class="page-title">🔧 Artisan Registry</div>
+      <div style="display:flex;gap:8px"><input class="s-inp" placeholder="🔍 Search artisans…" oninput="searchArtisansAdmin(this.value)" style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 13px;color:var(--t1);font-family:var(--body);font-size:12px;outline:none;width:200px"></div>
+    </div>
+    <div class="card" style="padding:0">
+      <div class="tbl-wrap">
+        <table id="art-admin-tbl">
+          <thead><tr><th>Name</th><th>Trade</th><th>State</th><th>Rating</th><th>Jobs</th><th>Status</th><th>Verified</th><th>Actions</th></tr></thead>
+          <tbody>${artisans.map(a=>`<tr>
+            <td style="font-weight:700">${H(a.name)}</td><td>${a.trade||'—'}</td><td>${a.state||'—'}</td>
+            <td><span class="stars">${'★'.repeat(Math.floor(a.rating||0))}</span> ${(a.rating||0).toFixed(1)}</td>
+            <td>${a.jobs_done||0}</td>
+            <td><span class="badge ${a.available?'b-green':'b-gray'}">${a.available?'Available':'Offline'}</span></td>
+            <td>${a.verified?'<span class="badge b-green">✔️ Yes</span>':'<span class="badge b-red">No</span>'}</td>
+            <td style="white-space:nowrap">
+              ${!a.verified?`<button class="btn btn-success btn-sm" onclick="verifyArtisan(${a.id})" style="background:#22C55E20;color:var(--green);border:1px solid #22C55E40;">✔ Verify</button> `:''}
+              <button class="btn btn-red btn-sm" onclick="suspendUser(${a.id})">Suspend</button>
+            </td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>`);
+}
+
+function searchArtisansAdmin(q){
+  const rows=document.querySelectorAll('#art-admin-tbl tbody tr');
+  rows.forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none';});
+}
+
+function verifyArtisan(aid){
+  const a=DB.users.find(u=>u.id===aid);if(!a)return;a.verified=true;
+  DB.notifications.push({id:DB.nid++,user_id:aid,icon:'✅',title:'Verification Approved!',body:'Congratulations! Your HandyHub profile has been verified. Your verified badge is now live.',time:'Just now',read:false});
+  toast(`${a.name} verified! ✔️`,'ok');goTo('verify');
+}
+
+function suspendUser(uid){
+  const u=DB.users.find(x=>x.id===uid);if(!u)return;
+  if(!confirm(`Suspend ${u.name}? They will lose access to the platform.`))return;
+  toast(`${u.name} has been suspended.`,'warn');
+}
+
+function adminClients(){
+  const clients=DB.users.filter(u=>u.role==='client');
+  setContent(`<div class="fade-up">
+    <div class="page-title">🏠 Clients</div>
+    <div class="card" style="padding:0">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>State</th><th>Jobs</th><th>Wallet</th><th>Joined</th><th>Actions</th></tr></thead>
+          <tbody>${clients.map(c=>{const cJobs=DB.jobs.filter(j=>j.client_id===c.id).length;return`<tr>
+            <td style="font-weight:700">${H(c.name)}</td><td>${c.email}</td><td>${c.phone||'—'}</td>
+            <td>${c.state||'—'}</td><td>${cJobs}</td><td>₦${numFmt(c.wallet||0)}</td>
+            <td>${fmtDate(c.joined)}</td>
+            <td><button class="btn btn-ghost btn-sm" onclick="toast('User profile viewed','info')">View</button> <button class="btn btn-red btn-sm" onclick="suspendUser(${c.id})">Suspend</button></td>
+          </tr>`;}).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>`);
+}
+
+function adminUsers(){
+  const all=DB.users;
+  setContent(`<div class="fade-up">
+    <div class="page-title">👥 All Users</div>
+    <div class="kpi-row">
+      ${['admin','client','artisan'].map(r=>{const n=all.filter(u=>u.role===r).length;return`<div class="kpi" data-icon="${r==='artisan'?'🔧':r==='client'?'🏠':'🛡️'}"><div class="kpi-label">${r.charAt(0).toUpperCase()+r.slice(1)}s</div><div class="kpi-value">${n}</div></div>`;}).join('')}
+    </div>
+    <div class="card" style="padding:0">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>State</th><th>Joined</th><th>Actions</th></tr></thead>
+          <tbody>${all.map(u=>`<tr>
+            <td style="font-weight:700;display:flex;align-items:center;gap:8px;border:none;padding:10px 12px"><div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--green),var(--greend));display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#0C0F0A">${u.avatar||u.name[0]}</div>${H(u.name)}</td>
+            <td><span class="badge ${u.role==='admin'?'b-orange':u.role==='artisan'?'b-green':'b-blue'}">${u.role}</span></td>
+            <td>${u.email}</td><td>${u.state||'—'}</td><td>${fmtDate(u.joined)}</td>
+            <td><button class="btn btn-ghost btn-sm" onclick="toast('Viewing user '+${u.id},'info')">View</button></td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>`);
+}
+
+function adminJobs(){
+  setContent(`<div class="fade-up">
+    <div class="page-title">📋 All Jobs</div>
+    <div class="card" style="padding:0">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Title</th><th>Trade</th><th>Client</th><th>Artisan</th><th>Status</th><th>Amount</th><th>Date</th><th></th></tr></thead>
+          <tbody>${DB.jobs.map(j=>{const art=getUser(j.artisan_id);const cl=getUser(j.client_id);return`<tr>
+            <td style="color:var(--t3)">#${j.id}</td>
+            <td style="font-weight:600;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${H(j.title)}</td>
+            <td>${j.trade}</td><td>${cl?.name||'—'}</td>
+            <td>${art?H(art.name):'<span style="color:var(--orange)">Unassigned</span>'}</td>
+            <td><span class="badge ${badgeClass(j.status)}">${j.status}</span></td>
+            <td>₦${numFmt(j.amount||0)}</td><td>${fmtDate(j.created_at)}</td>
+            <td><button class="btn btn-ghost btn-sm" onclick="viewJobModal(${j.id})">View</button></td>
+          </tr>`;}).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>`);
+}
+
+function adminVerify(){
+  const pending=DB.users.filter(u=>u.role==='artisan'&&!u.verified);
+  const verifiedList=DB.users.filter(u=>u.role==='artisan'&&u.verified);
+  setContent(`<div class="fade-up">
+    <div class="page-title">🛡️ Artisan Verification</div>
+    <div class="g2" style="margin-bottom:20px">
+      <div class="kpi" data-icon="⏳"><div class="kpi-label">Awaiting Verification</div><div class="kpi-value kpi-down">${pending.length}</div></div>
+      <div class="kpi" data-icon="✅"><div class="kpi-label">Verified Artisans</div><div class="kpi-value kpi-up">${verifiedList.length}</div></div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="card-t" style="color:var(--orange)">⏳ Pending Verification</div>
+      ${pending.map(a=>`<div style="padding:14px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="sb-av">${a.avatar||a.name[0]}</div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:13px">${H(a.name)}</div>
+          <div style="font-size:12px;color:var(--t3)">${a.trade} • ${a.state}</div>
+          <div style="display:flex;gap:6px;margin-top:5px">
+            ${a.doc_nin?'<span class="badge b-green">NIN ✓</span>':'<span class="badge b-red">NIN ✗</span>'}
+            ${a.doc_trade?'<span class="badge b-green">Trade Cert ✓</span>':'<span class="badge b-red">Trade Cert ✗</span>'}
+            ${a.doc_photo?'<span class="badge b-green">Photo ✓</span>':'<span class="badge b-red">Photo ✗</span>'}
+          </div>
+        </div>
+        <div style="display:flex;gap:7px">
+          <button class="btn btn-green btn-sm" onclick="verifyArtisan(${a.id})">✔ Approve</button>
+          <button class="btn btn-red btn-sm" onclick="toast('Rejected & notified','warn')">✗ Reject</button>
+        </div>
+      </div>`).join('')||'<div style="text-align:center;padding:30px;color:var(--t3)">No pending verifications</div>'}
+    </div>
+    <div class="card">
+      <div class="card-t" style="color:var(--green)">✅ Verified Artisans</div>
+      ${verifiedList.map(a=>`<div style="padding:10px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="sb-av" style="font-size:11px">${a.avatar||a.name[0]}</div>
+          <div><div style="font-size:13px;font-weight:700">${H(a.name)}</div><div style="font-size:11px;color:var(--t3)">${a.trade}</div></div>
+        </div>
+        <span class="badge b-green">✔️ Verified</span>
+      </div>`).join('')}
+    </div>
+  </div>`);
+}
+
+function adminPayments(){
+  setContent(`<div class="fade-up">
+    <div class="page-title">💳 Payments & Transactions</div>
+    <div class="kpi-row">
+      <div class="kpi" data-icon="💰"><div class="kpi-label">Total Processed</div><div class="kpi-value" style="color:var(--gold)">₦${numFmt(DB.transactions.reduce((s,t)=>s+t.amount,0))}</div></div>
+      <div class="kpi" data-icon="🏷️"><div class="kpi-label">Platform Revenue</div><div class="kpi-value" style="color:var(--green)">₦${numFmt(Math.round(DB.transactions.reduce((s,t)=>s+t.amount,0)*0.15))}</div><div class="kpi-sub">15% commission</div></div>
+      <div class="kpi" data-icon="📊"><div class="kpi-label">Transactions</div><div class="kpi-value">${DB.transactions.length}</div></div>
+    </div>
+    <div class="card" style="padding:0">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Description</th><th>User</th><th>Type</th><th>Amount</th><th>Date</th><th>Reference</th></tr></thead>
+          <tbody>${DB.transactions.map(t=>{const u=getUser(t.user_id);return`<tr>
+            <td style="font-weight:600">${H(t.desc)}</td><td>${u?.name||'—'}</td>
+            <td><span class="badge ${t.type==='credit'?'b-green':'b-red'}">${t.type}</span></td>
+            <td style="font-weight:700;color:${t.type==='credit'?'var(--green)':'var(--red)'}">₦${numFmt(t.amount)}</td>
+            <td>${fmtDate(t.date)}</td><td style="font-size:10px;color:var(--t3)">${t.ref}</td>
+          </tr>`;}).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>`);
+}
+
+function adminDisputes(){
+  setContent(`<div class="fade-up">
+    <div class="page-title">⚠️ Disputes & Refunds</div>
+    <div style="text-align:center;padding:60px;color:var(--t3)">
+      <div style="font-size:48px;margin-bottom:12px">⚖️</div>
+      <div>No active disputes at this time.</div>
+      <div style="font-size:12px;margin-top:8px">Disputes appear here when clients or artisans raise payment or job completion issues.</div>
+    </div>
+  </div>`);
+}
+
+function adminReports(){
+  const artisans=DB.users.filter(u=>u.role==='artisan');
+  const topArtisans=artisans.sort((a,b)=>(b.jobs_done||0)-(a.jobs_done||0)).slice(0,5);
+  const tradeCount={};DB.jobs.forEach(j=>{tradeCount[j.trade]=(tradeCount[j.trade]||0)+1;});
+  setContent(`<div class="fade-up">
+    <div class="page-title">📈 Reports & Analytics</div>
+    <div class="g2" style="margin-bottom:18px">
+      <div class="card">
+        <div class="card-t">🏆 Top Artisans by Jobs</div>
+        ${topArtisans.map((a,i)=>`<div class="kv">
+          <span style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:16px">${i===0?'🥇':i===1?'🥈':'🥉'}</span>
+            <span style="font-weight:600">${H(a.name)}</span>
+            <span style="font-size:11px;color:var(--t3)">${a.trade}</span>
+          </span>
+          <span style="font-weight:700;color:var(--gold)">${a.jobs_done||0} jobs</span>
+        </div>`).join('')}
+      </div>
+      <div class="card">
+        <div class="card-t">📊 Jobs by Trade</div>
+        ${Object.entries(tradeCount).sort((a,b)=>b[1]-a[1]).map(([trade,count])=>{const pct=Math.round(count/DB.jobs.length*100);return`<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>${trade}</span><span style="font-weight:700">${count}</span></div><div class="prog"><div class="prog-fill" style="width:${pct}%;background:var(--green)"></div></div></div>`;}).join('')}
+      </div>
+    </div>
+    <div class="g3">
+      <div class="card"><div class="card-t">📅 This Month</div>${kv('New Users',DB.users.length)}${kv('Jobs Posted',DB.jobs.length)}${kv('Completed',DB.jobs.filter(j=>j.status==='completed').length)}</div>
+      <div class="card"><div class="card-t">💰 Revenue</div>${kv('Gross',`₦${numFmt(DB.transactions.reduce((s,t)=>s+t.amount,0))}`)}${kv('Commission (15%)',`₦${numFmt(Math.round(DB.transactions.reduce((s,t)=>s+t.amount,0)*0.15))}`)}</div>
+      <div class="card"><div class="card-t">⭐ Quality</div>${kv('Avg Rating',(DB.jobs.filter(j=>j.rating).reduce((s,j)=>s+(j.rating||0),0)/(DB.jobs.filter(j=>j.rating).length||1)).toFixed(1))}${kv('Reviews',DB.jobs.filter(j=>j.review).length)}</div>
+    </div>
+  </div>`);
+}
+
+function adminSettings(){
+  setContent(`<div class="fade-up" style="max-width:560px">
+    <div class="page-title">⚙️ Platform Settings</div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-t">💰 Commission & Fees</div>
+      ${F('Platform Commission (%)','set-comm','number','15')}
+      ${F('Minimum Booking Amount (₦)','set-min','number','1000')}
+      ${F('Withdrawal Processing Time (hrs)','set-wtime','number','24')}
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-t">🛡️ Verification</div>
+      ${F('NIN Verification Required','set-nin','text','Yes')}
+      ${F('Auto-approve Documents','set-auto','text','No')}
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-t">📍 Coverage</div>
+      <div style="font-size:13px;color:var(--t2)">Currently active in: <strong>Lagos, Abuja, Port Harcourt, Kano, Ibadan, Enugu, Calabar, Warri</strong></div>
+    </div>
+    <button class="btn btn-green btn-lg" onclick="toast('Settings saved!','ok')">Save Settings</button>
+  </div>`);
+}
+
+function adminAssignArtisan(jid){
+  const j=DB.jobs.find(x=>x.id===jid);if(!j)return;
+  const avail=DB.users.filter(u=>u.role==='artisan'&&u.trade===j.trade&&u.verified);
+  closeModal();
+  showModal('🔧 Assign Artisan',`
+    <div style="margin-bottom:14px;font-size:13px;color:var(--t2)">Select an artisan for: <strong>${H(j.title)}</strong></div>
+    ${avail.map(a=>`<div class="pay-method" onclick="doAssign(${j.id},${a.id})">
+      <div class="sb-av" style="font-size:11px">${a.avatar||a.name[0]}</div>
+      <div><div class="pm-title">${H(a.name)}</div><div class="pm-sub">${a.trade} • ⭐${(a.rating||0).toFixed(1)} • ${a.jobs_done||0} jobs • ${a.available?'Available':'Offline'}</div></div>
+    </div>`).join('')||'<div style="color:var(--t3);text-align:center;padding:20px">No available artisans for this trade.</div>'}`);
+}
+
+function doAssign(jid,aid){
+  const j=DB.jobs.find(x=>x.id===jid);if(j){j.artisan_id=aid;j.status='pending';}
+  const art=getUser(aid);const cl=getUser(j?.client_id);
+  if(art)DB.notifications.push({id:DB.nid++,user_id:aid,icon:'📋',title:'New Job Assigned',body:`Admin assigned you: "${j?.title}". Client: ${cl?.name}.`,time:'Just now',read:false});
+  closeModal();toast(`Assigned to ${art?.name}!`,'ok');goTo('jobs');
+}
+</script>
+</body>
+</html>
